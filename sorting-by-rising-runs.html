@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting by Rising Runs</title>
+<meta name="description" content="A simple quadratic sorting method: pull out a rising chain, move it to the back, repeat.">
+<style>
+  :root {
+    --ink: #17232c;
+    --muted: #55656f;
+    --paper: #fbfcfc;
+    --panel: #eef3f5;
+    --line: #cfd9de;
+    --chain: #0e7c86;
+    --chain-ink: #ffffff;
+    --rest: #b86e0a;
+    --link: #0b5f8a;
+    --code-bg: #eef3f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e4ecf0;
+      --muted: #9fb0ba;
+      --paper: #11181d;
+      --panel: #1a242b;
+      --line: #2e3d47;
+      --chain: #3bb3bd;
+      --chain-ink: #08171a;
+      --rest: #e0a050;
+      --link: #6cc0ee;
+      --code-bg: #1a242b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.125rem/1.7 Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  nav a { font: 0.95rem system-ui, sans-serif; }
+  a { color: var(--link); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--chain); outline-offset: 2px;
+  }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.1; margin: 1.5rem 0 0.75rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.55rem; line-height: 1.25; margin: 2.75rem 0 0.75rem; }
+  p { margin: 0 0 1.1rem; }
+  .lede { font-size: 1.3rem; color: var(--muted); }
+  ol, ul { padding-left: 1.4rem; margin: 0 0 1.2rem; }
+  li { margin-bottom: 0.4rem; }
+  code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.92em; }
+  code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+  pre { background: var(--code-bg); padding: 1rem 1.1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; margin: 0 0 1.3rem; }
+  pre code { background: none; padding: 0; }
+  .scroll { overflow-x: auto; margin: 0 0 1.3rem; }
+  table { border-collapse: collapse; width: 100%; font: 0.95rem/1.4 system-ui, sans-serif; }
+  th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { border-bottom: 2px solid var(--ink); }
+
+  /* The interactive stepper is the one standout element on the page. */
+  .stepper { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem; margin: 1.5rem 0 2rem; font-family: system-ui, sans-serif; }
+  .stepper h2 { margin: 0 0 0.3rem; font-size: 1.2rem; }
+  .stepper p { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.8rem 0; }
+  .controls label { font-size: 0.9rem; }
+  .controls input { font: inherit; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); width: 13rem; max-width: 100%; }
+  button { font: inherit; font-size: 0.95rem; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  button.secondary { background: transparent; color: var(--ink); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .legend { display: flex; gap: 1rem; font-size: 0.88rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+  .row { margin: 0.9rem 0; }
+  .row .caption { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .chip { min-width: 2.3rem; height: 2.3rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 600; border: 2px solid transparent; }
+  .chip.chain { background: var(--chain); color: var(--chain-ink); }
+  .chip.rest { background: transparent; border-color: var(--rest); border-style: dashed; color: var(--ink); }
+  .chip.plain { background: var(--paper); border-color: var(--line); }
+  .chip.done { background: var(--paper); border-color: var(--chain); color: var(--ink); }
+  .status { font-size: 0.95rem; font-weight: 600; }
+  .swatch { display: inline-block; width: 1rem; height: 1rem; border-radius: 3px; vertical-align: -2px; margin-right: 0.3rem; }
+  .swatch.chain { background: var(--chain); }
+  .swatch.rest { border: 2px dashed var(--rest); }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 0.95rem system-ui, sans-serif; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">&larr; Back to Academics</a></nav>
+
+  <article>
+    <h1>Sorting by Rising Runs</h1>
+    <p class="lede">A small sorting idea with no swaps, no pivots, and no insertion pointer. Each round pulls out an increasing chain and moves it to the back.</p>
+
+    <h2>The idea</h2>
+    <p>Take any list of <em>n</em> distinct numbers. In each round:</p>
+    <ol>
+      <li><strong>Pick the chain S.</strong> Start at the first number and walk right. Whenever you see a number bigger than the last one you picked, add it to the chain.</li>
+      <li><strong>Leave the rest R.</strong> The numbers you skipped form R. Both S and R keep their original relative order.</li>
+      <li><strong>Rebuild.</strong> Put the rest first, then the chain: <code>new list = R followed by S</code>.</li>
+    </ol>
+    <p>Repeat until the list is sorted. After at most <em>n</em> &minus; 1 rounds, it is.</p>
+
+    <section class="stepper" aria-labelledby="try-title">
+      <h2 id="try-title">Try it yourself</h2>
+      <p>Enter distinct numbers (up to 12) and press <em>Next round</em>. Filled boxes are the chain S that moves to the back. Dashed boxes are the rest R that stays in front.</p>
+      <div class="controls">
+        <label for="nums">List</label>
+        <input id="nums" type="text" value="3, 1, 5, 2, 6, 4" inputmode="numeric" autocomplete="off">
+        <button id="load" class="secondary" type="button">Load list</button>
+        <button id="random" class="secondary" type="button">Random</button>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><span class="swatch chain"></span>Chain S (moves to the back)</span>
+        <span><span class="swatch rest"></span>Rest R (stays in front)</span>
+      </div>
+      <div id="rows" aria-live="polite"></div>
+      <div class="controls">
+        <button id="next" type="button">Next round</button>
+        <button id="all" class="secondary" type="button">Run to the end</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <h2>A worked example</h2>
+    <p>Start with <code>(3, 1, 5, 2, 6, 4)</code>, so <em>n</em> = 6.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Round</th><th>List before</th><th>Chain S</th><th>Rest R</th><th>New list</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>3, 1, 5, 2, 6, 4</td><td>3, 5, 6</td><td>1, 2, 4</td><td>1, 2, 4, 3, 5, 6</td></tr>
+          <tr><td>2</td><td>1, 2, 4, 3, 5, 6</td><td>1, 2, 4, 5, 6</td><td>3</td><td>3, 1, 2, 4, 5, 6</td></tr>
+          <tr><td>3</td><td>3, 1, 2, 4, 5, 6</td><td>3, 4, 5, 6</td><td>1, 2</td><td>1, 2, 3, 4, 5, 6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>It finishes in 3 rounds, well under the worst-case bound of 5.</p>
+    <p><strong>Reading round 1.</strong> Start at 3 and pick it. 1 is smaller, so skip. 5 is larger, so pick. 2 is smaller, so skip. 6 is larger, so pick. 4 is smaller, so skip. That gives S = (3, 5, 6) and R = (1, 2, 4).</p>
+
+    <h2>Why it works</h2>
+    <p>The chain S is always increasing, and it <strong>always ends with the largest remaining number</strong>. Nothing can be bigger than the maximum, so it always gets picked. As a result, the sorted suffix grows every round:</p>
+    <pre><code>…, 5, 6  →  …, 4, 5, 6  →  1, 2, 3, 4, 5, 6</code></pre>
+    <p><strong>Why the suffix can&rsquo;t shrink.</strong> Suppose the <em>k</em> largest values already sit at the end in sorted order. In the next round, each of them is picked, because everything larger than it lies to its right and so can&rsquo;t block it. They stay together at the tail of S, so they land at the end of the new list. At least one more value joins them, since the next-largest remaining value is also picked. After <em>n</em> &minus; 1 rounds, the whole list is sorted.</p>
+
+    <h2>Complexity</h2>
+    <ul>
+      <li>Each round walks the list once, so it costs <strong>O(n)</strong>.</li>
+      <li>There are at most <em>n</em> &minus; 1 rounds.</li>
+      <li>Total: (<em>n</em> &minus; 1) &times; O(<em>n</em>) = <strong>O(n&sup2;)</strong>, the same order as insertion sort or selection sort.</li>
+    </ul>
+    <p>The bound is tight. On a reversed list <code>(n, n&minus;1, …, 1)</code>, the chain is just <code>(n)</code> every round, so only one element moves into place per round and you really do need <em>n</em> &minus; 1 rounds.</p>
+
+    <h2>Python implementation</h2>
+<pre><code>def rising_run_sort(a):
+    a = list(a)
+    while any(a[i] &gt; a[i + 1] for i in range(len(a) - 1)):
+        chain, rest = [], []
+        for x in a:
+            if not chain or x &gt; chain[-1]:
+                chain.append(x)
+            else:
+                rest.append(x)
+        a = rest + chain
+    return a
+
+print(rising_run_sort([3, 1, 5, 2, 6, 4]))  # [1, 2, 3, 4, 5, 6]</code></pre>
+
+    <h2>Takeaways</h2>
+    <ul>
+      <li>The method is simple to state and easy to trace by hand, which makes it good for teaching.</li>
+      <li>Its invariant, a growing sorted suffix, is the same kind of argument used for selection sort and bubble sort.</li>
+      <li>It is not competitive in practice. Like the other quadratic sorts, it is best used to practice reasoning about invariants and worst-case bounds.</li>
+    </ul>
+    <p><em>Experiment:</em> run it on already-sorted lists, reversed lists, and random lists, and count the rounds. A sorted list takes 0 rounds, and a reversed one hits the worst case.</p>
+  </article>
+
+  <footer><a href="index.html">&larr; Back to Academics</a></footer>
+</main>
+
+<script>
+(function () {
+  var input = document.getElementById('nums');
+  var rowsEl = document.getElementById('rows');
+  var nextBtn = document.getElementById('next');
+  var allBtn = document.getElementById('all');
+  var statusEl = document.getElementById('status');
+  var list = [], rows = [];
+
+  function isSorted(a) {
+    for (var i = 0; i < a.length - 1; i++) if (a[i] > a[i + 1]) return false;
+    return true;
+  }
+
+  function chips(arr, kinds) {
+    var box = document.createElement('div');
+    box.className = 'chips';
+    arr.forEach(function (n, i) {
+      var c = document.createElement('span');
+      c.className = 'chip ' + kinds[i];
+      c.textContent = n;
+      box.appendChild(c);
+    });
+    return box;
+  }
+
+  function render() {
+    rowsEl.innerHTML = '';
+    rows.forEach(function (r, idx) {
+      var div = document.createElement('div');
+      div.className = 'row';
+      div.appendChild(chips(r.before, r.kinds));
+      var cap = document.createElement('div');
+      cap.className = 'caption';
+      cap.textContent = 'Round ' + (idx + 1) + ': chain ' + r.chain.join(', ') +
+        '; rest ' + (r.rest.length ? r.rest.join(', ') : 'none');
+      div.appendChild(cap);
+      rowsEl.appendChild(div);
+    });
+    var done = isSorted(list);
+    var cur = document.createElement('div');
+    cur.className = 'row';
+    cur.appendChild(chips(list, list.map(function () { return done ? 'done' : 'plain'; })));
+    var cc = document.createElement('div');
+    cc.className = 'caption';
+    cc.textContent = rows.length === 0 ? 'Starting list' : 'List after round ' + rows.length;
+    cur.appendChild(cc);
+    rowsEl.appendChild(cur);
+
+    nextBtn.disabled = allBtn.disabled = done;
+    statusEl.textContent = done
+      ? 'Sorted after ' + rows.length + ' round' + (rows.length === 1 ? '' : 's') +
+        ' (worst case ' + Math.max(list.length - 1, 0) + ')'
+      : '';
+  }
+
+  function step() {
+    if (isSorted(list)) return;
+    var chain = [], rest = [], kinds = [];
+    list.forEach(function (x) {
+      if (!chain.length || x > chain[chain.length - 1]) { chain.push(x); kinds.push('chain'); }
+      else { rest.push(x); kinds.push('rest'); }
+    });
+    rows.push({ before: list.slice(), kinds: kinds, chain: chain, rest: rest });
+    list = rest.concat(chain);
+  }
+
+  function load(text) {
+    var parts = text.split(/[\s,]+/).filter(Boolean).map(Number);
+    var bad = parts.some(function (n) { return !isFinite(n); }) ||
+              new Set(parts).size !== parts.length || parts.length < 2 || parts.length > 12;
+    if (bad) {
+      statusEl.textContent = 'Enter 2 to 12 distinct numbers, separated by commas.';
+      return;
+    }
+    list = parts; rows = [];
+    render();
+  }
+
+  document.getElementById('load').addEventListener('click', function () { load(input.value); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') load(input.value); });
+  document.getElementById('random').addEventListener('click', function () {
+    var a = [1, 2, 3, 4, 5, 6, 7, 8];
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    input.value = a.join(', ');
+    load(input.value);
+  });
+  nextBtn.addEventListener('click', function () { step(); render(); });
+  allBtn.addEventListener('click', function () { while (!isSorted(list)) step(); render(); });
+
+  load(input.value);
+})();
+</script>
+</body>
+</html>
