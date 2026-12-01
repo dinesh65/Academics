@@ -84,6 +84,9 @@
   .swatch { display: inline-block; width: 1rem; height: 1rem; border-radius: 3px; vertical-align: -2px; margin-right: 0.3rem; }
   .swatch.chain { background: var(--chain); }
   .swatch.rest { border: 2px dashed var(--rest); }
+  details { margin: 0 0 1.3rem; }
+  summary { cursor: pointer; font: 0.95rem system-ui, sans-serif; margin-bottom: 0.7rem; }
+  summary:focus-visible { outline: 3px solid var(--chain); outline-offset: 2px; }
   footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 0.95rem system-ui, sans-serif; color: var(--muted); }
 </style>
 </head>
@@ -167,6 +170,115 @@
     return a
 
 print(rising_run_sort([3, 1, 5, 2, 6, 4]))  # [1, 2, 3, 4, 5, 6]</code></pre>
+    <p>The complete script, with a round-by-round trace and self-tests, is here:
+    <a href="rising_run_sort.py" download>download rising_run_sort.py</a>.</p>
+    <details>
+      <summary>Show the full script</summary>
+<pre><code>"""Sorting by Rising Runs.
+
+Each round:
+  1. Walk left to right and pick a chain S: every number bigger than the
+     last number picked joins the chain.
+  2. The skipped numbers form the rest R.
+  3. Rebuild the list as R followed by S.
+
+Repeat until the list is sorted. For n distinct numbers this takes at most
+n - 1 rounds, and each round is O(n), so the total is O(n^2).
+
+Usage:
+    python rising_run_sort.py                 # runs the worked example
+    python rising_run_sort.py 3 1 5 2 6 4     # sorts your own numbers
+"""
+
+import random
+import sys
+
+
+def is_sorted(a):
+    """Return True if the list is in increasing order."""
+    return all(a[i] &lt; a[i + 1] for i in range(len(a) - 1))
+
+
+def split_round(a):
+    """Split a list into the rising chain S and the rest R."""
+    chain, rest = [], []
+    for x in a:
+        if not chain or x &gt; chain[-1]:
+            chain.append(x)
+        else:
+            rest.append(x)
+    return chain, rest
+
+
+def rising_run_sort(items, verbose=False):
+    """Return a sorted copy of `items` (distinct numbers).
+
+    If verbose is True, print each round. The input list is not modified.
+    """
+    a = list(items)
+    rounds = 0
+    while not is_sorted(a):
+        chain, rest = split_round(a)
+        new = rest + chain
+        rounds += 1
+        if verbose:
+            print(f"Round {rounds}: {a}  chain={chain}  rest={rest}  -&gt;  {new}")
+        a = new
+    if verbose:
+        print(f"Sorted in {rounds} round(s); worst-case bound is {max(len(a) - 1, 0)}.")
+    return a
+
+
+def count_rounds(items):
+    """Return how many rounds the method needs for `items`."""
+    a = list(items)
+    rounds = 0
+    while not is_sorted(a):
+        chain, rest = split_round(a)
+        a = rest + chain
+        rounds += 1
+    return rounds
+
+
+def _self_test():
+    # Worked example from the post.
+    assert rising_run_sort([3, 1, 5, 2, 6, 4]) == [1, 2, 3, 4, 5, 6]
+    assert count_rounds([3, 1, 5, 2, 6, 4]) == 3
+
+    # Edge cases.
+    assert rising_run_sort([]) == []
+    assert rising_run_sort([7]) == [7]
+    assert count_rounds([1, 2, 3, 4]) == 0  # already sorted
+
+    # Reversed list hits the worst case of n - 1 rounds.
+    for n in range(2, 12):
+        assert count_rounds(list(range(n, 0, -1))) == n - 1
+
+    # Random lists agree with Python's sorted() and respect the bound.
+    for _ in range(500):
+        n = random.randint(0, 30)
+        data = random.sample(range(1000), n)
+        assert rising_run_sort(data) == sorted(data)
+        assert count_rounds(data) &lt;= max(n - 1, 0)
+
+    print("All self-tests passed.")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) &gt; 1:
+        try:
+            nums = [float(x) if "." in x else int(x) for x in sys.argv[1:]]
+        except ValueError:
+            sys.exit("Please give numbers only, e.g. python rising_run_sort.py 3 1 5 2 6 4")
+        if len(set(nums)) != len(nums):
+            sys.exit("The method assumes distinct numbers; please remove duplicates.")
+        print("Result:", rising_run_sort(nums, verbose=True))
+    else:
+        print("Worked example:")
+        rising_run_sort([3, 1, 5, 2, 6, 4], verbose=True)
+        print()
+        _self_test()</code></pre>
+    </details>
 
     <h2>Takeaways</h2>
     <ul>
