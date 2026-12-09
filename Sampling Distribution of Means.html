@@ -507,7 +507,7 @@
   .go{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700;padding:.6rem 1.4rem}
   .dsrow{display:grid;gap:.5rem}.ds{text-align:left}
   .ds small{display:block;font-family:var(--serif);font-size:.8rem;opacity:.85}
-  canvas{width:100%;display:block}
+  canvas{width:100%;display:block;image-rendering:auto;}
   .charts{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem;margin-top:1.3rem}
   @media(max-width:700px){.charts{grid-template-columns:1fr}}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -682,39 +682,39 @@
 
 <h3>1733 · The gambler’s coins</h3>
 <p>It began with gamblers. Abraham de Moivre, a French mathematician living in London, was asked how many heads you should expect when a coin is tossed many times. The exact answer was a long sum. He noticed that the possible counts, drawn as bars, form a smooth hill, and he found the formula for that hill. It was the first clear view of the bell curve. Every coin toss is a small push up or down, just like the values in one of our samples. This is why even simple coin data produce a bell when you average many of them.</p>
-<p class="readmore">Read more online: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">MacTutor biography of de Moivre</a> · <a href="https://en.wikipedia.org/wiki/De_Moivre%E2%80%93Laplace_theorem" target="_blank" rel="noopener">de Moivre–Laplace theorem</a></p>
+<p class="readmore">Watch and read: <a href="https://www.youtube.com/watch?v=UCmPmkHqHXk" target="_blank" rel="noopener">Galton Board video (Curiosity Box)</a> · <a href="https://www.youtube.com/watch?v=zeJD6dqJ5lo" target="_blank" rel="noopener">3Blue1Brown: But what is the Central Limit Theorem?</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">Short biography of de Moivre</a></p>
 
 <h3>1810 – 1920 · How the theorem got its name</h3>
 <p>Almost eighty years later the French mathematician Pierre-Simon Laplace showed that the hill is not special to coins. Add up many small independent things of almost any kind and the hill appears. Astronomers used this idea: repeated measurements of a star’s position scatter in a bell shape, so the average of the measurements is much more reliable than any single measurement. In 1901 the Russian mathematician Aleksandr Lyapunov gave a strict mathematical proof. In 1920 George Pólya called the result the <i>central</i> limit theorem, meaning that it sits at the centre of probability theory. The name has stayed.</p>
-<p class="readmore">Read more online: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/" target="_blank" rel="noopener">Laplace</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lyapunov/" target="_blank" rel="noopener">Lyapunov</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Polya/" target="_blank" rel="noopener">Pólya</a> (all MacTutor, University of St Andrews) · <a href="https://en.wikipedia.org/wiki/Central_limit_theorem" target="_blank" rel="noopener">Central limit theorem, with a history section</a></p>
+<p class="readmore">Watch and read: <a href="https://www.youtube.com/watch?v=zeJD6dqJ5lo" target="_blank" rel="noopener">3Blue1Brown: But what is the Central Limit Theorem?</a> (excellent visual explanation) · <a href="https://en.wikipedia.org/wiki/Central_limit_theorem" target="_blank" rel="noopener">Wikipedia: Central limit theorem (history section)</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/" target="_blank" rel="noopener">Short biography of Laplace</a></p>
 
 <h3>1870s · The bean machine</h3>
 <p>Francis Galton built a board covered with pegs. A ball dropped from the top bounces left or right at every peg, and the balls pile up in slots at the bottom. Each bounce is a small independent push, just like one value in a sample. After hundreds of balls, a clear bell appears. Galton admired this “law of error” so much that he wrote that the ancient Greeks would have made a god of it if they had known it. You can see the same idea in Experiment 2: many small random pushes produce a bell of averages.</p>
-<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Galton_board" target="_blank" rel="noopener">Galton board</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galton/" target="_blank" rel="noopener">MacTutor biography of Galton</a> · <a href="https://galton.org" target="_blank" rel="noopener">galton.org</a>, an archive of his writings, including <i>Natural Inheritance</i> (1889).</p>
+<p class="readmore">Watch and read: <a href="https://www.youtube.com/watch?v=UCmPmkHqHXk" target="_blank" rel="noopener">The Galton Board in action (Curiosity Box)</a> · <a href="https://www.youtube.com/watch?v=OrRobDBfsg0" target="_blank" rel="noopener">Short Galton Board explanation</a> · <a href="https://en.wikipedia.org/wiki/Galton_board" target="_blank" rel="noopener">Galton board (Wikipedia)</a></p>
 
 <h3>1882 · The astronomer’s light</h3>
 <p>Simon Newcomb, an astronomer in Washington, timed a flash of light travelling to a distant mirror and back (about 7,442 metres). He repeated the measurement 66 times. Most readings were close together, but two were badly wrong. Yet his <i>average</i> was excellent. This is exactly what the standard error predicts: even when a few individual measurements are bad, the average of many measurements is usually close to the true value. His data are in the simulator — try them with different sample sizes.</p>
-<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Simon_Newcomb" target="_blank" rel="noopener">Simon Newcomb</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newcomb/" target="_blank" rel="noopener">MacTutor biography</a></p>
+<p class="readmore">Watch and read: <a href="https://en.wikipedia.org/wiki/Simon_Newcomb" target="_blank" rel="noopener">Simon Newcomb (Wikipedia)</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newcomb/" target="_blank" rel="noopener">Short biography</a> · Try his data in the simulator above with different sample sizes.</p>
 
 <h3>1898 · Soldiers and horses</h3>
 <p>The Prussian statistician Ladislaus Bortkiewicz counted soldiers killed by a horse’s kick in 14 army corps over 20 years. Most corps-years had no deaths at all, a few had one or two, and almost none had four. The counts look nothing like a bell. Yet the average of many such counts does become a bell, which you can see with the horse-kick data in the simulator. This shows that the Central Limit Theorem works even for very uneven data, as long as the spread is finite.</p>
-<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Ladislaus_Bortkiewicz" target="_blank" rel="noopener">Ladislaus Bortkiewicz</a> · <a href="https://en.wikipedia.org/wiki/Poisson_distribution" target="_blank" rel="noopener">Poisson distribution</a>, which uses the horse-kick example</p>
+<p class="readmore">Watch and read: <a href="https://en.wikipedia.org/wiki/Poisson_distribution" target="_blank" rel="noopener">Poisson distribution (uses the horse-kick example)</a> · <a href="https://en.wikipedia.org/wiki/Ladislaus_Bortkiewicz" target="_blank" rel="noopener">Ladislaus Bortkiewicz</a> · Try the horse-kick data in the simulator.</p>
 
 <h3>1908 · The brewer who hid his name</h3>
 <p>William Gosset worked at the Guinness brewery in Dublin. He had to judge the quality of barley from just a handful of samples. The brewery did not allow its staff to publish under their own names, so he signed his paper “Student”. He showed that when you have only a few values, the averages are a little more spread out than a perfect bell, and he worked out the exact shape. Today it is called Student’s t. This is why, for small samples, statisticians use the t-distribution instead of the normal curve when they put a margin of error on an average.</p>
-<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/William_Sealy_Gosset" target="_blank" rel="noopener">William Sealy Gosset</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gosset/" target="_blank" rel="noopener">MacTutor biography</a> · <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" target="_blank" rel="noopener">Student’s t-distribution</a></p>
+<p class="readmore">Watch and read: <a href="https://www.youtube.com/watch?v=Uv6nGIgZMVw" target="_blank" rel="noopener">Introduction to the t-distribution (non-technical)</a> · <a href="https://www.youtube.com/watch?v=32CuxWdOlow" target="_blank" rel="noopener">Student’s t-distribution story</a> · <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" target="_blank" rel="noopener">Student’s t-distribution (Wikipedia)</a></p>
 
 <h3>1910 · Counting sparks</h3>
 <p>In Manchester, Ernest Rutherford and Hans Geiger watched tiny flashes on a screen. Each flash was made by a particle thrown out by a radioactive atom. They counted the flashes in 2,608 short time intervals. The counts were irregular and uneven, yet they followed a precise law. This showed that radioactive decay is truly random. Their counts are in the simulator. Averaging them still produces a bell, even though the original counts are not bell-shaped.</p>
-<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Hans_Geiger" target="_blank" rel="noopener">Hans Geiger</a> · <a href="https://en.wikipedia.org/wiki/Ernest_Rutherford" target="_blank" rel="noopener">Ernest Rutherford</a></p>
+<p class="readmore">Watch and read: <a href="https://en.wikipedia.org/wiki/Hans_Geiger" target="_blank" rel="noopener">Hans Geiger</a> · <a href="https://en.wikipedia.org/wiki/Ernest_Rutherford" target="_blank" rel="noopener">Ernest Rutherford</a> · Their counts are in the simulator — try them.</p>
 
 <h3>1936 · The flower garden</h3>
 <p>The botanist Edgar Anderson measured iris flowers of three kinds in Canada’s Gaspé Peninsula. Ronald Fisher used the measurements to show how to tell the species apart. If you mix the petal lengths of all three kinds you get two clear humps (one for small petals and one for large). Even from that two-humped pile, the averages of enough flowers form a single bell. This is one of the clearest demonstrations that the shape of the original data does not stop the sampling distribution from becoming a bell.</p>
-<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Iris_flower_data_set" target="_blank" rel="noopener">The iris data set</a> · <a href="https://en.wikipedia.org/wiki/Ronald_Fisher" target="_blank" rel="noopener">Ronald Fisher</a></p>
+<p class="readmore">Watch and read: <a href="https://en.wikipedia.org/wiki/Iris_flower_data_set" target="_blank" rel="noopener">The iris data set</a> · <a href="https://en.wikipedia.org/wiki/Ronald_Fisher" target="_blank" rel="noopener">Ronald Fisher</a> · Try the iris data in the simulator to see two humps become one bell.</p>
 
 <h3>1850s · The curve that breaks the rule</h3>
 <p>The spinning-lamp distribution carries the name of Augustin-Louis Cauchy, who studied it while thinking about how to combine measurements. It is the standard example of a case where averaging fails, because the extremes have no limit. The Central Limit Theorem needs a finite spread; the Cauchy distribution does not have one. This is why the running average in the simulator never settles.</p>
-<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" target="_blank" rel="noopener">Cauchy distribution</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/" target="_blank" rel="noopener">MacTutor biography of Cauchy</a>.</p>
+<p class="readmore">Watch and read: <a href="https://www.thoughtco.com/what-is-the-cauchy-distribution-3126503" target="_blank" rel="noopener">What is the Cauchy distribution? (clear spinner explanation)</a> · <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" target="_blank" rel="noopener">Cauchy distribution (Wikipedia)</a> · <a href="https://medium.com/data-science/the-cauchy-distribution-your-distribution-so-fat-877c2cbad46d" target="_blank" rel="noopener">Why the Cauchy has no average (simple story)</a></p>
 
 <div class="aha">
   <div class="aha-label">Key formulas</div>
@@ -794,7 +794,26 @@ function npdf(x,m,s){return Math.exp(-0.5*Math.pow((x-m)/s,2))/(s*Math.sqrt(2*Ma
 var means=[],sums={s:0,q:0,c:0},P=null,B=41,bins=null,lo=0,hi=1;
 
 // ---------- Drawing ----------
-function setup(c){var r=window.devicePixelRatio||1;if(!c.dataset.h)c.dataset.h=c.getAttribute('height');var h=+c.dataset.h;c.style.width='100%';c.style.height=h+'px';var w=c.getBoundingClientRect().width;c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));var x=c.getContext('2d'),sx=c.width/w,sy=c.height/h;x.setTransform(sx,0,0,sy,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h,r:sx}}
+function setup(c){
+  var r = window.devicePixelRatio || 1;
+  if (!c.dataset.h) c.dataset.h = c.getAttribute('height') || 250;
+  var h = +c.dataset.h;
+  // Force CSS size first so layout is correct
+  c.style.width = '100%';
+  c.style.height = h + 'px';
+  c.style.imageRendering = 'auto';
+  // Get the actual displayed width after CSS
+  var rect = c.getBoundingClientRect();
+  var w = Math.max(1, rect.width);
+  // Set internal resolution to device pixels
+  c.width = Math.max(1, Math.round(w * r));
+  c.height = Math.max(1, Math.round(h * r));
+  var x = c.getContext('2d');
+  // Map logical coordinates to the high-res canvas
+  x.setTransform(r, 0, 0, r, 0, 0);
+  x.clearRect(0, 0, w, h);
+  return {x: x, w: w, h: h, r: r};
+}
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 function axes(g,a,b,pad){var x=g.x;x.fillStyle=css('--line');x.fillRect(pad.l,Math.round((g.h-pad.b)*g.r)/g.r,g.w-pad.l-pad.r,Math.max(1,Math.round(g.r))/g.r);x.fillStyle=css('--mute');x.font='12px Helvetica Neue,Arial,sans-serif';for(var i=0;i<=4;i++){x.textAlign=i===0?'left':(i===4?'right':'center');var v=a+(b-a)*i/4,px=pad.l+(g.w-pad.l-pad.r)*i/4;x.fillText(Math.abs(v)<100?(+v.toFixed(2)):Math.round(v),px,g.h-pad.b+16)}}
 function bars(g,counts,a,b,color,curve){var pad={l:8,r:8,t:10,b:24},x=g.x,W=g.w-pad.l-pad.r,H=g.h-pad.t-pad.b,mx=Math.max.apply(null,counts);if(curve)mx=Math.max(mx,Math.max.apply(null,curve));mx=mx||1;var bw=W/counts.length;x.fillStyle=color;counts.forEach(function(c,i){var h=c/mx*H;var x0=Math.round((pad.l+i*bw)*g.r)/g.r,x1=Math.round((pad.l+(i+1)*bw)*g.r)/g.r,gp=Math.ceil(g.r)/g.r,y0=Math.round((pad.t+H-h)*g.r)/g.r,yb=Math.round((pad.t+H)*g.r)/g.r;if(yb>y0)x.fillRect(x0+gp/2,y0,Math.max(x1-x0-gp,1/g.r),yb-y0)});if(curve){x.strokeStyle=css('--curve');x.lineWidth=2.5;x.beginPath();curve.forEach(function(c,i){var px=pad.l+(i+.5)*bw,py=pad.t+H-c/mx*H;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}axes(g,a,b,pad)}
