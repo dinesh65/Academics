@@ -582,7 +582,7 @@
 </div>
 <div class="container">
 <h2>II. Experiment 2: Thousands of Samples</h2>
-<p>Six samples gave us a hint. Now repeat the same thing thousands of times and watch the pile of sample averages build up. Pick a population, a sample size, and how many samples to draw. Then press Generate. Each sample means picking <span class="mi">n</span> values at random and noting their average. After each pick the value goes back into the pile, so it can be picked again.</p>
+<p>Six samples gave us a hint. Now repeat the same thing thousands of times and watch the pile of sample averages build up. Pick a population, a sample size, and how many samples to draw. Then press Generate. Each sample means picking <span class="mi">n</span> values at random and noting their average. After each pick the value goes back into the pile, so it can be picked again. The readouts below the chart include <b>skewness</b>, a number that says how lopsided a shape is: 0 means perfectly balanced, and a larger number means a longer tail on one side.</p>
 </div>
 <div class="wide">
 <section class="sim" aria-label="Sampling distribution simulator">
@@ -619,17 +619,23 @@
 <h3>The simple picture</h3>
 <p>An average is made of many small contributions: each of the n values adds just 1/n of the total. Some nudge it up, some nudge it down, and none dominates. When many small independent nudges add up, the result is nearly always a bell. Galton’s bean machine (see the stories below) is this idea made of wood and metal balls.</p>
 <h3>The spread: why ÷ √n?</h3>
-<p>Think of the spread as “wobble”. Independent wobbles do not add in a straight line. They add like the sides of a right triangle (Pythagoras): the total wobble of n values is σ × √n, not σ × n. Dividing by n to get the average leaves σ × √n ÷ n = σ ÷ √n.</p>
+<p>You can see the rule with a tiny example and no theory. Suppose each value is the true centre plus a random error, and the error is either +1 or −1 with equal chance. The spread of one value is then σ = 1.</p>
+<p>Take two values. Their errors can agree (+1 and +1, or −1 and −1) and add up to ±2, or they can disagree (+1 and −1) and cancel to 0. Cancelling is as likely as agreeing, so the typical size of the sum is not 2 but about 1.41, which is √2. Dividing the sum by 2 gives the average, whose typical error is 1.41 ÷ 2 ≈ 0.71. That is smaller than the error of a single value, and the reason is the cancelling.</p>
+<p>The same thing happens for any n. Errors partly cancel, so the typical error of a sum grows like √n and not like n. Dividing by n to get the average then leaves σ ÷ √n.</p>
 <div class="math-block"><table>
-<tr><td>Spread of one value</td><td class="label">σ</td></tr>
-<tr><td>Spread of a sum of n values</td><td class="label">σ × √n (wobbles add like sides of a right triangle)</td></tr>
-<tr><td>Spread of the average</td><td class="label">σ × √n ÷ n = <b>σ ÷ √n</b></td></tr></table></div>
+<tr><td><b>Values in the sample, n</b></td><td class="label"><b>Typical error of the sum</b></td><td class="label"><b>Typical error of the average</b></td></tr>
+<tr><td>1</td><td class="label">1</td><td class="label">1</td></tr>
+<tr><td>2</td><td class="label">1.41</td><td class="label">0.71</td></tr>
+<tr><td>4</td><td class="label">2</td><td class="label">0.5</td></tr>
+<tr><td>100</td><td class="label">10</td><td class="label">0.1</td></tr>
+<tr><td>any n (spread σ)</td><td class="label">σ × √n</td><td class="label"><b>σ ÷ √n</b></td></tr></table></div>
+<p><b>The typical error of a sample average has a name: the standard error.</b> Picture an archer shooting at a target. Each arrow is one sample average, and the bullseye is the true population average μ. The standard error is how widely the arrows scatter. An archer who averages more values per shot groups the arrows more tightly. To halve the scatter you need four times as many values, and to cut it to a tenth you need a hundred times as many.</p>
 <h3>The shape: the “fingerprint” trick</h3>
 <p>Here is the real reason, in five small steps. You do not need to follow every symbol. The story is what matters.</p>
 <div class="aha"><div class="aha-label">The fingerprint argument</div>
 <p><b>Step A. Every shape has a fingerprint.</b> A sound can be split into pure notes. In the same way, any distribution can be split into pure waves, and the strength of each wave is a number. List those strengths and you get a curve, φ(t), the distribution’s <i>fingerprint</i> (its proper name is the characteristic function, a cousin of the Fourier transform). Two different shapes never share a fingerprint, so if two fingerprints match, the shapes match.</p>
 <p><b>Step B. Adding values multiplies fingerprints.</b> Working out the shape of a sum directly is messy. In fingerprint form it is easy: for independent values you just multiply the fingerprints. So a sum of n picks has the fingerprint φ(t) multiplied by itself n times, φ(t)ⁿ.</p>
-<p><b>Step C. Near the centre, all fingerprints look alike.</b> Subtract the average and divide by the spread, so every population has average 0 and spread 1. Then, for small t, every fingerprint looks like <span class="mi">1 − t²/2 + (tiny terms)</span>. The t² piece carries the spread, which we fixed at 1. Everything else about the shape, such as lopsidedness or two humps or heavy tails, hides in the tiny terms.</p>
+<p><b>Step C. Near the centre, all fingerprints look alike.</b> Subtract the average and divide by the spread, so every population has average 0 and spread 1. Then, for small t, every fingerprint looks like <span class="mi">1 − t²/2 + (tiny terms)</span>. The t² piece carries the spread, which we fixed at 1. Everything else about the shape, such as skewness, two humps or heavy tails, hides in the tiny terms.</p>
 <p><b>Step D. Averaging makes the tiny terms vanish.</b> For the average of n picks we look at t divided by √n. The fingerprint becomes about <span class="mi">(1 − t²/(2n) + tiny/n√n)ⁿ</span>. Now use the same fact as in compound interest: <span class="mi">(1 − a/n)ⁿ</span> settles down to <span class="mi">e<sup>−a</sup></span> as n grows. The tiny terms are divided by an even bigger number and disappear. What remains is <span class="mi">e<sup>−t²/2</sup></span>.</p>
 <p><b>Step E. That is the bell’s fingerprint.</b> It is exactly the fingerprint of the normal curve. Since a fingerprint identifies a shape, the pile of averages must be turning into the bell.</p>
 </div>
@@ -726,13 +732,6 @@
 <div class="references"><h2>About the data</h2>
 <p>Horse-kick deaths: Bortkiewicz (1898), 280 corps-years. Alpha-particle counts: Rutherford, Geiger and Bateman (1910), 2,608 intervals. Iris petal length: Fisher (1936), 150 flowers, all three species pooled. Speed of light: Newcomb (1882), 66 passage times, recorded as nanoseconds above 24,800. If you spot a value that disagrees with an original source, please open an issue.</p>
 </div>
-<div class="author-bio">
-  <div class="author-bio-initial">D</div>
-  <div>
-    <div class="author-bio-label">About the Author</div>
-    <p><strong>Dinesh Kumar</strong> is Faculty In-Charge of Mathematics &amp; Applied Sciences at Bhartiya Skill Development University, Jaipur, Rajasthan. His research lies in spectral graph theory, networked dynamical systems and mathematical biology. He is equally passionate about the history of science and mathematics, and about making abstract ideas visible and discoverable for students. His teaching is built around a “necessity-first” philosophy: formal definitions arrive only after a student has felt the need for them. He holds a PhD from IIT Guwahati, completed postdoctoral research at IISc Bengaluru, and has taught at IIT Guwahati, NIT Jalandhar, BML Munjal University, IISc Bengaluru and NIIT University.</p>
-  </div>
-</div>
 </div>
 </article>
 <footer class="site-footer"><div class="container"><span>© 2026 Dinesh Kumar</span><span>Mathematics · Pedagogy · Cosmos</span></div></footer>
@@ -765,15 +764,15 @@ function npdf(x,m,s){return Math.exp(-0.5*Math.pow((x-m)/s,2))/(s*Math.sqrt(2*Ma
 var means=[],sums={s:0,q:0,c:0},P=null,B=41,bins=null,lo=0,hi=1;
 
 // ---------- Drawing ----------
-function setup(c){var r=window.devicePixelRatio||1,w=c.clientWidth,h;if(!c.dataset.h)c.dataset.h=c.getAttribute('height');h=+c.dataset.h;c.style.height=h+'px';c.width=w*r;c.height=h*r;var x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
+function setup(c){var r=window.devicePixelRatio||1;if(!c.dataset.h)c.dataset.h=c.getAttribute('height');var h=+c.dataset.h;c.style.width='100%';c.style.height=h+'px';var w=c.getBoundingClientRect().width;c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));var x=c.getContext('2d'),sx=c.width/w,sy=c.height/h;x.setTransform(sx,0,0,sy,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h,r:sx}}
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
-function axes(g,a,b,pad){var x=g.x;x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(pad.l,g.h-pad.b);x.lineTo(g.w-pad.r,g.h-pad.b);x.stroke();x.fillStyle=css('--mute');x.font='12px Helvetica Neue,Arial,sans-serif';x.textAlign='center';for(var i=0;i<=4;i++){var v=a+(b-a)*i/4,px=pad.l+(g.w-pad.l-pad.r)*i/4;x.fillText(Math.abs(v)<100?(+v.toFixed(2)):Math.round(v),px,g.h-pad.b+16)}}
-function bars(g,counts,a,b,color,curve){var pad={l:8,r:8,t:10,b:24},x=g.x,W=g.w-pad.l-pad.r,H=g.h-pad.t-pad.b,mx=Math.max.apply(null,counts);if(curve)mx=Math.max(mx,Math.max.apply(null,curve));mx=mx||1;var bw=W/counts.length;x.fillStyle=color;counts.forEach(function(c,i){var h=c/mx*H;x.fillRect(pad.l+i*bw+1,pad.t+H-h,Math.max(bw-2,1),h)});if(curve){x.strokeStyle=css('--curve');x.lineWidth=2.5;x.beginPath();curve.forEach(function(c,i){var px=pad.l+(i+.5)*bw,py=pad.t+H-c/mx*H;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}axes(g,a,b,pad)}
-function drawPop(){if(!sel.ds)return;var d=sel.ds;P=pop(d);var g=setup(el('cp')),a=P.min,b=P.max,k=d.int?(b-a+1):25,cnt=new Array(k).fill(0);d.data.forEach(function(v){var i=d.int?(v-a):Math.min(k-1,Math.floor((v-a)/(b-a)*k));cnt[i]++});bars(g,cnt,a-(d.int?.5:0),b+(d.int?.5:0),css('--pop'));el('stats').innerHTML=st('Population average μ',P.mu.toFixed(3),d.unit)+st('Population spread σ',P.sd.toFixed(3),'lopsidedness '+P.skew.toFixed(2))}
+function axes(g,a,b,pad){var x=g.x;x.fillStyle=css('--line');x.fillRect(pad.l,Math.round((g.h-pad.b)*g.r)/g.r,g.w-pad.l-pad.r,Math.max(1,Math.round(g.r))/g.r);x.fillStyle=css('--mute');x.font='12px Helvetica Neue,Arial,sans-serif';for(var i=0;i<=4;i++){x.textAlign=i===0?'left':(i===4?'right':'center');var v=a+(b-a)*i/4,px=pad.l+(g.w-pad.l-pad.r)*i/4;x.fillText(Math.abs(v)<100?(+v.toFixed(2)):Math.round(v),px,g.h-pad.b+16)}}
+function bars(g,counts,a,b,color,curve){var pad={l:8,r:8,t:10,b:24},x=g.x,W=g.w-pad.l-pad.r,H=g.h-pad.t-pad.b,mx=Math.max.apply(null,counts);if(curve)mx=Math.max(mx,Math.max.apply(null,curve));mx=mx||1;var bw=W/counts.length;x.fillStyle=color;counts.forEach(function(c,i){var h=c/mx*H;var x0=Math.round((pad.l+i*bw)*g.r)/g.r,x1=Math.round((pad.l+(i+1)*bw)*g.r)/g.r,gp=Math.ceil(g.r)/g.r,y0=Math.round((pad.t+H-h)*g.r)/g.r,yb=Math.round((pad.t+H)*g.r)/g.r;if(yb>y0)x.fillRect(x0+gp/2,y0,Math.max(x1-x0-gp,1/g.r),yb-y0)});if(curve){x.strokeStyle=css('--curve');x.lineWidth=2.5;x.beginPath();curve.forEach(function(c,i){var px=pad.l+(i+.5)*bw,py=pad.t+H-c/mx*H;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}axes(g,a,b,pad)}
+function drawPop(){if(!sel.ds)return;var d=sel.ds;P=pop(d);var g=setup(el('cp')),a=P.min,b=P.max,k=d.int?(b-a+1):25,cnt=new Array(k).fill(0);d.data.forEach(function(v){var i=d.int?(v-a):Math.min(k-1,Math.floor((v-a)/(b-a)*k));cnt[i]++});bars(g,cnt,a-(d.int?.5:0),b+(d.int?.5:0),css('--pop'));el('stats').innerHTML=st('Population average μ',P.mu.toFixed(3),d.unit)+st('Population spread σ',P.sd.toFixed(3),'skewness '+P.skew.toFixed(2))}
 function st(t,v,s){return '<div class="stat">'+t+'<b>'+v+'</b>'+s+'</div>'}
 function drawM(){if(!P)return;var g=setup(el('cm')),n=sel.n,se=P.sd/Math.sqrt(n);lo=Math.max(P.min,P.mu-5*se);hi=Math.min(P.max,P.mu+5*se);if(hi-lo<1e-9){lo=P.min;hi=P.max}var NB=B;if(sel.ds.int){var jn=Math.floor(lo*n+1e-9),jx=Math.ceil(hi*n-1e-9),kk=Math.max(1,Math.ceil((jx-jn+1)/40));NB=Math.ceil((jx-jn+1)/kk);lo=(jn-.5)/n;hi=lo+NB*kk/n}var bw=(hi-lo)/NB,cnt=new Array(NB).fill(0);means.forEach(function(v){var i=Math.floor((v-lo)/bw);cnt[Math.max(0,Math.min(NB-1,i))]++});var cv=[];for(var i=0;i<NB;i++)cv.push(npdf(lo+(i+.5)*bw,P.mu,se)*means.length*bw);bars(g,cnt,lo,hi,css('--bar'),cv);
 var c=sums.c,mm=sums.s/c,sdm=Math.sqrt(Math.max(sums.q/c-mm*mm,0)),m3=0;if(c>2){means.forEach(function(v){m3+=Math.pow(v-mm,3)});m3=m3/c/Math.pow(sdm,3)}
-el('stats').innerHTML=st('Population average μ',P.mu.toFixed(3),'population spread σ = '+P.sd.toFixed(3))+st('Average of the averages',mm.toFixed(3),'should be near μ')+st('Spread of the averages',sdm.toFixed(3),'rule: σ ÷ √n = '+se.toFixed(3))+st('Lopsidedness of the averages',m3.toFixed(2),'population: '+P.skew.toFixed(2)+', perfect bell: 0.00')}
+el('stats').innerHTML=st('Population average μ',P.mu.toFixed(3),'population spread σ = '+P.sd.toFixed(3))+st('Average of the averages',mm.toFixed(3),'should be near μ')+st('Spread of the averages',sdm.toFixed(3),'rule: σ ÷ √n = '+se.toFixed(3))+st('Skewness of the averages',m3.toFixed(2),'population: '+P.skew.toFixed(2)+', perfect bell: 0.00')}
 function clearM(){means=[];sums={s:0,q:0,c:0};el('verdict').textContent='';el('capm').textContent='The pile of sample averages (the sampling distribution)'}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
 
@@ -784,8 +783,8 @@ step()};
 el('reset').onclick=function(){stop();clearM();drawPop();upd();var c=el('cm');c.getContext('2d').clearRect(0,0,c.width,c.height)};
 function verdict(){var sk=0,mm=sums.s/sums.c,sdm=Math.sqrt(sums.q/sums.c-mm*mm);means.forEach(function(v){sk+=Math.pow(v-mm,3)});sk=sk/sums.c/Math.pow(sdm,3);var n=sel.n,t;
 if(n===1)t='With n = 1 each “average” is just one value, so the bars copy the shape of the population. Averaging has not started yet. Now pick a bigger n.';
-else if(Math.abs(sk)<0.2)t='The bars now follow the red bell curve closely. The lopsidedness fell from '+P.skew.toFixed(2)+' in the population to '+sk.toFixed(2)+', and the spread matches the rule σ ÷ √n. The pile of averages has become a bell.';
-else t='The pile is already narrower than the population and is leaning toward the red bell curve, but some of the original lopsidedness is left (now '+sk.toFixed(2)+', was '+P.skew.toFixed(2)+'). Try a larger n and compare.';
+else if(Math.abs(sk)<0.2)t='The bars now follow the red bell curve closely. The skewness fell from '+P.skew.toFixed(2)+' in the population to '+sk.toFixed(2)+', and the spread matches the rule σ ÷ √n. The pile of averages has become a bell.';
+else t='The pile is already narrower than the population and is leaning toward the red bell curve, but some of the original skewness is left (now '+sk.toFixed(2)+', was '+P.skew.toFixed(2)+'). Try a larger n and compare.';
 el('verdict').innerHTML='<b>What you are seeing.</b> '+t}
 // ---------- Running-average demo ----------
 var RC=null;
