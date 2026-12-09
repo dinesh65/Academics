@@ -548,15 +548,21 @@
 </div></section>
 <article class="article-body">
 <div class="container">
-<p class="dropcap">Pick a few values from a big pile of real data and take their average. Do it again and you get a different average. What do all those averages look like when you put them together? This page answers that question by actually doing it, slowly at first and then thousands of times, with data that real people collected.</p>
-<div class="pull"><p>An average is a number that wobbles from sample to sample. The shape of that wobble turns out to be one of the most useful shapes in all of statistics.</p></div>
-<p>Four everyday words will be used throughout. They are simple, but it helps to have them in one place.</p>
+<p class="dropcap">Pick a few values from a big pile of real data and take their average. Do it again and you get a different average. What do all those averages look like when you put them together? This page answers that question by doing it, slowly at first and then thousands of times, with data that real people collected.</p>
+<div class="pull"><p>An average is a number that changes a little from sample to sample. The shape of that change is one of the most useful shapes in statistics.</p></div>
+<p>Four simple words will be used throughout.</p>
 <div class="app-grid">
-<div class="app-card"><div class="app-card-title">Population</div><p>The full pile of data we are interested in.</p></div>
-<div class="app-card"><div class="app-card-title">Sample</div><p>A few values picked from that pile.</p></div>
-<div class="app-card"><div class="app-card-title">Average (mean, μ)</div><p>Add everything up and divide by how many there are. μ is the population’s average.</p></div>
-<div class="app-card"><div class="app-card-title">Spread (SD, σ)</div><p>How far values typically sit from the average. A small spread means the values are bunched together. σ is the population’s spread.</p></div>
+<div class="app-card"><div class="app-card-title">Population</div><p>The full pile of data we care about.</p></div>
+<div class="app-card"><div class="app-card-title">Sample</div><p>A few values taken from that pile.</p></div>
+<div class="app-card"><div class="app-card-title">Average (mean, μ)</div><p>Add the values and divide by how many there are. μ is the population average.</p></div>
+<div class="app-card"><div class="app-card-title">Spread (SD, σ)</div><p>How far values usually sit from the average. A small spread means the values are close together. σ is the population spread.</p></div>
 </div>
+
+<div class="aha">
+  <div class="aha-label">How to use this page</div>
+  <p>Start with Experiment 1 (six samples) to see the idea slowly. Then go to Experiment 2 and change the sample size <span class="mi">n</span>. Watch two things: the <b>centre</b> of the pile of averages stays near the population average μ, and the <b>spread</b> of the pile becomes smaller as <span class="mi">n</span> grows. The shape also becomes more like a bell. Remember: the lower chart shows many sample averages, not one sample of data.</p>
+</div>
+
 <h2>I. Experiment 1: Six Samples, by Hand</h2>
 <p>We start slowly, with just six samples. Choose a population and a sample size, press the button, and four steps will appear. Read them one by one.</p>
 </div>
@@ -582,7 +588,11 @@
 </div>
 <div class="container">
 <h2>II. Experiment 2: Thousands of Samples</h2>
-<p>Six samples gave us a hint. Now repeat the same thing thousands of times and watch the pile of sample averages build up. Pick a population, a sample size, and how many samples to draw. Then press Generate. Each sample means picking <span class="mi">n</span> values at random and noting their average. After each pick the value goes back into the pile, so it can be picked again. The readouts below the chart include <b>skewness</b>, a number that says how lopsided a shape is: 0 means perfectly balanced, and a larger number means a longer tail on one side.</p>
+<p>Six samples gave us a hint. Now repeat the same thing thousands of times and watch the pile of sample averages build up. Pick a population, a sample size, and how many samples to draw. Then press Generate. Each sample means picking <span class="mi">n</span> values at random and noting their average. After each pick the value goes back into the pile, so it can be picked again (sampling with replacement). The readouts below the chart include <b>skewness</b>, a number that says how lopsided a shape is: 0 means perfectly balanced, and a larger number means a longer tail on one side.</p>
+
+<div class="box">
+  <p><b>Try this:</b> Pick the same population twice — once with <span class="mi">n</span> = 5 and once with <span class="mi">n</span> = 50 or 100. Watch the lower chart. The centre stays near μ either way. What changes is how tightly the averages cluster, and how closely the bars follow the red bell curve.</p>
+</div>
 </div>
 <div class="wide">
 <section class="sim" aria-label="Sampling distribution simulator">
@@ -599,7 +609,7 @@
 </div>
 <div class="charts">
 <div><p class="cap">The population (every value in the dataset)</p><canvas id="cp" height="250"></canvas></div>
-<div><p class="cap" id="capm">The pile of sample averages (the sampling distribution)</p><canvas id="cm" height="250"></canvas></div>
+<div><p class="cap" id="capm">The pile of sample averages (sampling distribution of the mean)</p><canvas id="cm" height="250"></canvas></div>
 </div>
 <div class="stats" id="stats"></div>
 <div id="verdict" aria-live="polite"></div>
@@ -609,49 +619,56 @@
 <h2>III. What We Found</h2>
 <p>Every sample average we collected went into one pile. That pile has a name: the <b>sampling distribution</b> of the average. In both experiments it showed the same three things.</p>
 <div class="aha"><div class="aha-label">Three facts</div><ol>
-<li><b>Centre.</b> The pile is centred on the population average μ. Sampling does not push the average up or down.</li>
-<li><b>Narrower.</b> The averages are far less spread out than the original values. Their spread is σ ÷ √n. Statisticians call this the <i>standard error</i>, the typical size of the error you make when you use one sample average to guess μ. To halve the error you need four times as many values.</li>
-<li><b>Bell-shaped.</b> For a large enough n the pile forms a bell (the normal curve), even when the population is lopsided or has two humps.</li>
+<li><b>Centre.</b> The pile of averages sits on the population average μ. Taking samples does not push the average up or down. (The centre does not get closer to μ just because n is larger — it is already on μ.)</li>
+<li><b>Narrower.</b> The averages are much less spread out than the original values. Their spread is σ ÷ √n. This is called the <i>standard error</i> — the usual size of the mistake you make when you use one sample average to guess μ. To make the error half as big, you need four times as many values. To make it one-tenth as big, you need a hundred times as many.</li>
+<li><b>Bell-shaped.</b> When n is large enough the pile forms a bell (the normal curve), even if the original data are not bell-shaped. The more uneven the original data, the larger n usually needs to be.</li>
 </ol></div>
-<p>Why does this matter? Because it tells you how far your one sample average is likely to be from the truth. Without it an average is just a number. With it, the average comes with an honest margin of error. Fact 3 is called the <b>Central Limit Theorem</b>. The next section explains where it comes from.</p>
+<p>Why does this matter? It tells you how far your one sample average is likely to be from the true population average. Once the bell has formed, about two-thirds of sample averages fall within one standard error of μ, and about 95 % fall within two standard errors. Without this picture an average is just a number. With it, the average comes with a clear margin of error. Fact 3 is called the <b>Central Limit Theorem</b>.</p>
 
 <h2>IV. Why a Bell? The Idea Behind It</h2>
 <h3>The simple picture</h3>
 <p>An average is made of many small contributions: each of the n values adds just 1/n of the total. Some nudge it up, some nudge it down, and none dominates. When many small independent nudges add up, the result is nearly always a bell. Galton’s bean machine (see the stories below) is this idea made of wood and metal balls.</p>
 <h3>The spread: why ÷ √n?</h3>
-<p>You can see the rule with a tiny example and no theory. Suppose each value is the true centre plus a random error, and the error is either +1 or −1 with equal chance. The spread of one value is then σ = 1.</p>
-<p>Take two values. Their errors can agree (+1 and +1, or −1 and −1) and add up to ±2, or they can disagree (+1 and −1) and cancel to 0. Cancelling is as likely as agreeing, so the typical size of the sum is not 2 but about 1.41, which is √2. Dividing the sum by 2 gives the average, whose typical error is 1.41 ÷ 2 ≈ 0.71. That is smaller than the error of a single value, and the reason is the cancelling.</p>
-<p>The same thing happens for any n. Errors partly cancel, so the typical error of a sum grows like √n and not like n. Dividing by n to get the average then leaves σ ÷ √n.</p>
+<p>You can see two things in the experiments:</p>
+<ul>
+<li>Values near the population average are more common than values far away.</li>
+<li>When you average several values, large positive and negative numbers tend to cancel each other. So the sample average moves less than a single value does.</li>
+</ul>
+<p>How much less? The cancellations are not perfect. For independent values the usual size of the <i>sum</i> grows like √n (not like n). When you divide by n to get the average, the usual error therefore becomes smaller by √n:</p>
+<div class="math-block">
+<p style="text-align:center; margin:0.4rem 0;"><b>standard error = (population spread σ) ÷ √n</b></p>
+<p style="font-size:0.9rem; color:var(--ink3); margin:0;">(In practice we usually estimate σ from the sample itself.)</p>
+</div>
+<p>A simple numerical picture (errors of size ±1, so σ = 1):</p>
 <div class="math-block"><table>
-<tr><td><b>Values in the sample, n</b></td><td class="label"><b>Typical error of the sum</b></td><td class="label"><b>Typical error of the average</b></td></tr>
+<tr><td><b>Number of values, n</b></td><td class="label"><b>Usual size of the sum</b></td><td class="label"><b>Usual size of the average</b></td></tr>
 <tr><td>1</td><td class="label">1</td><td class="label">1</td></tr>
-<tr><td>2</td><td class="label">1.41</td><td class="label">0.71</td></tr>
+<tr><td>2</td><td class="label">≈1.41</td><td class="label">≈0.71</td></tr>
 <tr><td>4</td><td class="label">2</td><td class="label">0.5</td></tr>
 <tr><td>100</td><td class="label">10</td><td class="label">0.1</td></tr>
-<tr><td>any n (spread σ)</td><td class="label">σ × √n</td><td class="label"><b>σ ÷ √n</b></td></tr></table></div>
-<p><b>The typical error of a sample average has a name: the standard error.</b> Picture an archer shooting at a target. Each arrow is one sample average, and the bullseye is the true population average μ. The standard error is how widely the arrows scatter. An archer who averages more values per shot groups the arrows more tightly. To halve the scatter you need four times as many values, and to cut it to a tenth you need a hundred times as many.</p>
-<h3>The shape: the “fingerprint” trick</h3>
-<p>Here is the real reason, in five small steps. You do not need to follow every symbol. The story is what matters.</p>
-<div class="aha"><div class="aha-label">The fingerprint argument</div>
-<p><b>Step A. Every shape has a fingerprint.</b> A sound can be split into pure notes. In the same way, any distribution can be split into pure waves, and the strength of each wave is a number. List those strengths and you get a curve, φ(t), the distribution’s <i>fingerprint</i> (its proper name is the characteristic function, a cousin of the Fourier transform). Two different shapes never share a fingerprint, so if two fingerprints match, the shapes match.</p>
-<p><b>Step B. Adding values multiplies fingerprints.</b> Working out the shape of a sum directly is messy. In fingerprint form it is easy: for independent values you just multiply the fingerprints. So a sum of n picks has the fingerprint φ(t) multiplied by itself n times, φ(t)ⁿ.</p>
-<p><b>Step C. Near the centre, all fingerprints look alike.</b> Subtract the average and divide by the spread, so every population has average 0 and spread 1. Then, for small t, every fingerprint looks like <span class="mi">1 − t²/2 + (tiny terms)</span>. The t² piece carries the spread, which we fixed at 1. Everything else about the shape, such as skewness, two humps or heavy tails, hides in the tiny terms.</p>
-<p><b>Step D. Averaging makes the tiny terms vanish.</b> For the average of n picks we look at t divided by √n. The fingerprint becomes about <span class="mi">(1 − t²/(2n) + tiny/n√n)ⁿ</span>. Now use the same fact as in compound interest: <span class="mi">(1 − a/n)ⁿ</span> settles down to <span class="mi">e<sup>−a</sup></span> as n grows. The tiny terms are divided by an even bigger number and disappear. What remains is <span class="mi">e<sup>−t²/2</sup></span>.</p>
-<p><b>Step E. That is the bell’s fingerprint.</b> It is exactly the fingerprint of the normal curve. Since a fingerprint identifies a shape, the pile of averages must be turning into the bell.</p>
-</div>
-<div class="math-block"><table>
-<tr><td>Fingerprint of one standardised value</td><td class="label">φ(t) ≈ 1 − t²/2 + tiny terms</td></tr>
-<tr><td>Fingerprint of the standardised average</td><td class="label">φ(t/√n)ⁿ ≈ (1 − t²/2n)ⁿ</td></tr>
-<tr><td>As n grows</td><td class="label">→ e<sup>−t²/2</sup></td></tr>
-<tr><td>Fingerprint of the bell curve</td><td class="label"><b>e<sup>−t²/2</sup></b>, the same</td></tr></table></div>
-<p>In everyday words: whatever odd shape the population had, all its odd details were stored in tiny terms, and averaging divides those terms away. Only the centre and the spread survive. That is why the bell is “universal” and why you saw the same bell from horse kicks, flowers and light.</p>
-<div class="pull"><p><b>How large must n be?</b> The more lopsided the population, the larger n has to be before the bell appears. The gap between the pile and the bell shrinks roughly like 1 ÷ √n (this is the Berry–Esseen theorem). Try n = 2 and n = 100 on the horse-kick data, and then on Newcomb’s data with its outliers, and compare.</p></div>
+<tr><td>any n</td><td class="label">σ × √n</td><td class="label"><b>σ ÷ √n</b></td></tr></table></div>
+<p>Two things you can check in the simulator:</p>
+<ul>
+<li>If the population is more spread out (larger σ), the sample averages are also more spread out.</li>
+<li>To make the usual error half as big you need four times as many values. To make it one-tenth as big you need a hundred times as many.</li>
+</ul>
+<p><b>The usual size of the error of a sample average is called the standard error.</b> Think of an archer shooting at a target. Each arrow is one sample average. The bullseye is the true population average μ. The standard error is how widely the arrows scatter. An archer who averages more values per shot groups the arrows more tightly.</p>
+
+<h3>The shape: why a bell?</h3>
+<p>Two simple facts already push the pile toward a bell:</p>
+<ul>
+<li>In most real data, values near the average are much more common than values far away. When you draw a sample you are therefore more likely to pick numbers that are already close to μ.</li>
+<li>The occasional large positive and negative numbers tend to cancel when you average them. The more values you average, the better the cancellation becomes.</li>
+</ul>
+<p>The result is a pile that sits near μ and is roughly symmetric. With enough averaging the pile becomes the smooth bell whose width is exactly the standard error σ ÷ √n. You can watch both effects in the experiments: the bars of the sampling distribution sit closer to the centre than the original population, and they become smoother as n grows. The more uneven the original data, the larger n usually needs to be before the match is good.</p>
+
+<div class="pull"><p><b>How large must n be?</b> The more uneven the population, the larger n needs to be before the bell appears. Try small and large n on the horse-kick data, then on Newcomb’s data, and compare.</p></div>
 
 <h2>V. A Curious Exception: The Spinning Lamp</h2>
-<p>The bell is not magic. It needs one thing: the extreme values must not be <i>endlessly</i> extreme. Here is a case where they are.</p>
-<p>Put a lamp one metre from a long straight wall and spin it so that it stops at a random angle each time. Note where the beam lands on the wall. Most spots land near the middle. But now and then the beam points almost parallel to the wall, and the spot lands a kilometre away, or a thousand kilometres away. This pattern is called the <b>Cauchy distribution</b>, after the French mathematician Augustin-Louis Cauchy.</p>
-<p>These huge spots are rare, but not rare enough. When one arrives it is so huge that it drags the whole average with it. So the average never settles down, however many spots you add in. The surprising fact is that the average of 100 lamp spots is just as wild as a single spot. Averaging does not calm anything here, so the pile never becomes narrower and never turns into a bell.</p>
-<p>Compare Newcomb’s light data: its worst outlier, −44, was large but limited. The lamp has no limit at all. Mathematicians say the Cauchy distribution has no finite spread, and the Central Limit Theorem needs a finite spread. Watch the difference below. Both lines show the running average as more values arrive.</p>
+<p>The bell is not magic. It needs one thing: the extreme values must not be without limit. Here is a case where they are.</p>
+<p>Put a lamp one metre from a long straight wall and spin it so that it stops at a random angle each time. Note where the beam lands on the wall. Most spots land near the middle. But sometimes the beam points almost parallel to the wall, and the spot lands a kilometre away, or even further. This pattern is called the <b>Cauchy distribution</b>, after the French mathematician Augustin-Louis Cauchy.</p>
+<p>These huge spots are rare, but not rare enough. When one arrives it is so large that it pulls the whole average with it. So the average never settles down, no matter how many spots you add. The average of 100 lamp spots is just as wild as a single spot. Averaging does not calm anything here, so the pile never becomes narrower and never turns into a bell.</p>
+<p>Compare Newcomb’s light data: its worst outlier, −44, was large but limited. The lamp has no limit at all. The Central Limit Theorem needs a finite spread. Watch the difference below. Both lines show the running average as more values arrive.</p>
 <div class="demo">
 <div class="two"><div><p class="cap">Dice rolls: the average settles at 3.5 (dashed line)</p><canvas id="rc1" height="190"></canvas></div>
 <div><p class="cap">Lamp spots: the average never settles</p><canvas id="rc2" height="190"></canvas></div></div>
@@ -661,47 +678,59 @@
 
 
 <h2>VI. Historical Context</h2>
-<p>Ideas have histories, and the histories make them easier to remember. Each item below is a short story behind something you used on this page. Under each one are links for reading more.</p>
+<p>Ideas have histories, and the histories make them easier to remember. Each story below is connected to something you can try on this page.</p>
 
 <h3>1733 · The gambler’s coins</h3>
-<p>It began with gamblers. Abraham de Moivre, a French mathematician living in London, was asked how many heads you should expect when a coin is tossed many times. The exact answer was a long, ugly sum. He noticed that the possible counts, drawn as bars, trace a smooth hill, and he found the formula for that hill. It was the first glimpse of the bell curve. Every toss is a small nudge up or down, just like the values in one of our samples.</p>
+<p>It began with gamblers. Abraham de Moivre, a French mathematician living in London, was asked how many heads you should expect when a coin is tossed many times. The exact answer was a long sum. He noticed that the possible counts, drawn as bars, form a smooth hill, and he found the formula for that hill. It was the first clear view of the bell curve. Every coin toss is a small push up or down, just like the values in one of our samples. This is why even simple coin data produce a bell when you average many of them.</p>
 <p class="readmore">Read more online: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">MacTutor biography of de Moivre</a> · <a href="https://en.wikipedia.org/wiki/De_Moivre%E2%80%93Laplace_theorem" target="_blank" rel="noopener">de Moivre–Laplace theorem</a></p>
 
 <h3>1810 – 1920 · How the theorem got its name</h3>
-<p>Almost eighty years later the Frenchman Pierre-Simon Laplace showed that the hill is not special to coins. Add up many small independent things of almost any kind and the hill appears. Astronomers loved this, because it explained why repeated measurements of a star’s position scatter in a bell shape. In 1901 the Russian mathematician Aleksandr Lyapunov gave a strict proof. In 1920 George Pólya called the result the <i>central</i> limit theorem, meaning that it sits at the centre of probability theory.</p>
+<p>Almost eighty years later the French mathematician Pierre-Simon Laplace showed that the hill is not special to coins. Add up many small independent things of almost any kind and the hill appears. Astronomers used this idea: repeated measurements of a star’s position scatter in a bell shape, so the average of the measurements is much more reliable than any single measurement. In 1901 the Russian mathematician Aleksandr Lyapunov gave a strict mathematical proof. In 1920 George Pólya called the result the <i>central</i> limit theorem, meaning that it sits at the centre of probability theory. The name has stayed.</p>
 <p class="readmore">Read more online: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/" target="_blank" rel="noopener">Laplace</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lyapunov/" target="_blank" rel="noopener">Lyapunov</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Polya/" target="_blank" rel="noopener">Pólya</a> (all MacTutor, University of St Andrews) · <a href="https://en.wikipedia.org/wiki/Central_limit_theorem" target="_blank" rel="noopener">Central limit theorem, with a history section</a></p>
 
 <h3>1870s · The bean machine</h3>
-<p>Francis Galton built a board covered with pegs. A ball dropped from the top bounces left or right at every peg, and the balls pile up in slots at the bottom. Each bounce is a small nudge. After hundreds of balls, a bell appears. Galton admired this “law of error” so much that he wrote that the Greeks would have made a god of it, had they known it.<a class="cite-ref" href="#ref-12">[12]</a></p>
+<p>Francis Galton built a board covered with pegs. A ball dropped from the top bounces left or right at every peg, and the balls pile up in slots at the bottom. Each bounce is a small independent push, just like one value in a sample. After hundreds of balls, a clear bell appears. Galton admired this “law of error” so much that he wrote that the ancient Greeks would have made a god of it if they had known it. You can see the same idea in Experiment 2: many small random pushes produce a bell of averages.</p>
 <p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Galton_board" target="_blank" rel="noopener">Galton board</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galton/" target="_blank" rel="noopener">MacTutor biography of Galton</a> · <a href="https://galton.org" target="_blank" rel="noopener">galton.org</a>, an archive of his writings, including <i>Natural Inheritance</i> (1889).</p>
 
 <h3>1882 · The astronomer’s light</h3>
-<p>Simon Newcomb, an astronomer in Washington, timed a flash of light travelling to a distant mirror and back, about 7,442 metres in all. He repeated the measurement 66 times. His readings clustered tightly, but two went badly wrong. Yet his <i>average</i> was excellent. Averaging is how scientists turn shaky measurements into a careful result.<a class="cite-ref" href="#ref-5">[5]</a> His data are in the simulator.</p>
+<p>Simon Newcomb, an astronomer in Washington, timed a flash of light travelling to a distant mirror and back (about 7,442 metres). He repeated the measurement 66 times. Most readings were close together, but two were badly wrong. Yet his <i>average</i> was excellent. This is exactly what the standard error predicts: even when a few individual measurements are bad, the average of many measurements is usually close to the true value. His data are in the simulator — try them with different sample sizes.</p>
 <p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Simon_Newcomb" target="_blank" rel="noopener">Simon Newcomb</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newcomb/" target="_blank" rel="noopener">MacTutor biography</a></p>
 
 <h3>1898 · Soldiers and horses</h3>
-<p>The Prussian statistician Ladislaus Bortkiewicz counted soldiers killed by a horse’s kick in 14 army corps over 20 years.<a class="cite-ref" href="#ref-11">[11]</a> Most corps-years had no deaths at all, a few had one or two, and almost none had four. The counts look nothing like a bell. Yet the average of many such counts does become a bell, which you can see with the horse-kick data.</p>
+<p>The Prussian statistician Ladislaus Bortkiewicz counted soldiers killed by a horse’s kick in 14 army corps over 20 years. Most corps-years had no deaths at all, a few had one or two, and almost none had four. The counts look nothing like a bell. Yet the average of many such counts does become a bell, which you can see with the horse-kick data in the simulator. This shows that the Central Limit Theorem works even for very uneven data, as long as the spread is finite.</p>
 <p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Ladislaus_Bortkiewicz" target="_blank" rel="noopener">Ladislaus Bortkiewicz</a> · <a href="https://en.wikipedia.org/wiki/Poisson_distribution" target="_blank" rel="noopener">Poisson distribution</a>, which uses the horse-kick example</p>
 
 <h3>1908 · The brewer who hid his name</h3>
-<p>William Gosset worked at the Guinness brewery in Dublin, where he had to judge barley from just a handful of samples. The brewery did not allow its staff to publish under their own names, so he signed his paper “Student”.<a class="cite-ref" href="#ref-6">[6]</a> He showed that when you have only a few values, the averages are a little more spread out than a perfect bell, and he worked out the exact shape. Today it is called Student’s t, and nearly every student of statistics meets it.</p>
+<p>William Gosset worked at the Guinness brewery in Dublin. He had to judge the quality of barley from just a handful of samples. The brewery did not allow its staff to publish under their own names, so he signed his paper “Student”. He showed that when you have only a few values, the averages are a little more spread out than a perfect bell, and he worked out the exact shape. Today it is called Student’s t. This is why, for small samples, statisticians use the t-distribution instead of the normal curve when they put a margin of error on an average.</p>
 <p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/William_Sealy_Gosset" target="_blank" rel="noopener">William Sealy Gosset</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gosset/" target="_blank" rel="noopener">MacTutor biography</a> · <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" target="_blank" rel="noopener">Student’s t-distribution</a></p>
 
 <h3>1910 · Counting sparks</h3>
-<p>In Manchester, Ernest Rutherford and Hans Geiger watched tiny flashes on a screen, each one made by a particle thrown out by a radioactive atom. They counted the flashes in 2,608 slices of 7.5 seconds. The counts were irregular and lopsided, yet they followed a precise law, which showed that radioactive decay is truly random.<a class="cite-ref" href="#ref-8">[8]</a> Their counts are in the simulator.</p>
+<p>In Manchester, Ernest Rutherford and Hans Geiger watched tiny flashes on a screen. Each flash was made by a particle thrown out by a radioactive atom. They counted the flashes in 2,608 short time intervals. The counts were irregular and uneven, yet they followed a precise law. This showed that radioactive decay is truly random. Their counts are in the simulator. Averaging them still produces a bell, even though the original counts are not bell-shaped.</p>
 <p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Hans_Geiger" target="_blank" rel="noopener">Hans Geiger</a> · <a href="https://en.wikipedia.org/wiki/Ernest_Rutherford" target="_blank" rel="noopener">Ernest Rutherford</a></p>
 
 <h3>1936 · The flower garden</h3>
-<p>The botanist Edgar Anderson measured iris flowers of three kinds in Canada’s Gaspé Peninsula,<a class="cite-ref" href="#ref-9">[9]</a> and Ronald Fisher used the measurements to show how to tell the species apart.<a class="cite-ref" href="#ref-10">[10]</a> Mix the petal lengths of all three kinds and you get two humps, one for small petals and one for large. Even from that two-humped pile, the averages of enough flowers form a single bell.</p>
+<p>The botanist Edgar Anderson measured iris flowers of three kinds in Canada’s Gaspé Peninsula. Ronald Fisher used the measurements to show how to tell the species apart. If you mix the petal lengths of all three kinds you get two clear humps (one for small petals and one for large). Even from that two-humped pile, the averages of enough flowers form a single bell. This is one of the clearest demonstrations that the shape of the original data does not stop the sampling distribution from becoming a bell.</p>
 <p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Iris_flower_data_set" target="_blank" rel="noopener">The iris data set</a> · <a href="https://en.wikipedia.org/wiki/Ronald_Fisher" target="_blank" rel="noopener">Ronald Fisher</a></p>
 
 <h3>1850s · The curve that breaks the rule</h3>
-<p>The spinning-lamp distribution carries the name of Augustin-Louis Cauchy, who studied it while thinking about how to combine measurements. It is the standard example of a case where averaging fails.</p>
+<p>The spinning-lamp distribution carries the name of Augustin-Louis Cauchy, who studied it while thinking about how to combine measurements. It is the standard example of a case where averaging fails, because the extremes have no limit. The Central Limit Theorem needs a finite spread; the Cauchy distribution does not have one. This is why the running average in the simulator never settles.</p>
 <p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" target="_blank" rel="noopener">Cauchy distribution</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/" target="_blank" rel="noopener">MacTutor biography of Cauchy</a>.</p>
 
 <div class="aha">
+  <div class="aha-label">Key formulas</div>
+  <p>Sampling distribution of the sample average:</p>
+  <ul>
+    <li>Centre (mean): μ</li>
+    <li>Spread (standard error): σ ÷ √n<br>
+        (In practice σ is usually estimated by the sample standard deviation.)</li>
+    <li>Shape: approximately Normal (bell-shaped) when n is large enough</li>
+  </ul>
+  <p>Larger population spread → larger standard error. Exception: the rule needs a finite population spread σ. Distributions with endlessly extreme values (such as the Cauchy / spinning lamp) do not settle.</p>
+</div>
+
+<div class="aha">
   <div class="aha-label">FINAL THOUGHT</div>
-  <p>Single values wander. Averages calm down, centre themselves on the truth, and fall into a bell, whatever the data looked like. That is why a few well-chosen samples can say something trustworthy about a whole population. The spinning lamp is a reminder that the promise has fine print.</p>
+  <p>Single values move around. Averages calm down, sit on the true population average, and form a bell, whatever the original data looked like. That is why a few well-chosen samples can tell us something trustworthy about a whole population. The spinning lamp is a reminder that the promise has a limit: the data must not have unlimited extremes.</p>
 </div>
 <div class="divider"><span>∎</span></div>
 <div class="references"><h2>Read more online</h2>
@@ -709,6 +738,7 @@
 <li><a href="https://www.youtube.com/watch?v=zeJD6dqJ5lo" target="_blank" rel="noopener">3Blue1Brown: But what is the Central Limit Theorem?</a> A beautiful visual video.</li>
 <li><a href="https://seeing-theory.brown.edu" target="_blank" rel="noopener">Seeing Theory (Brown University)</a>. Interactive pages on probability and statistics.</li>
 <li><a href="https://www.khanacademy.org/math/statistics-probability/sampling-distributions-library" target="_blank" rel="noopener">Khan Academy: sampling distributions</a>. Free lessons with practice questions.</li>
+<li><a href="https://stats.stackexchange.com/questions/152/what-is-the-intuition-behind-the-central-limit-theorem" target="_blank" rel="noopener">Cross Validated: Intuition behind the Central Limit Theorem</a>. Several clear explanations from statisticians.</li>
 <li><a href="https://mathshistory.st-andrews.ac.uk" target="_blank" rel="noopener">MacTutor History of Mathematics</a>. Free biographies of mathematicians and statisticians.</li>
 <li>Books: David Salsburg, <i>The Lady Tasting Tea</i> (2001), the easiest read; Stephen Stigler, <i>The Seven Pillars of Statistical Wisdom</i> (2016), short and thoughtful; Stephen Stigler, <i>The History of Statistics</i> (1986), the deeper history.</li>
 </ul>
