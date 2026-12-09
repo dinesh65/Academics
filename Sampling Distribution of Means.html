@@ -1,74 +1,566 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why averages behave: a live simulation of sampling distributions</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Averages Behave: Watching a Bell Form | Dinesh Kumar</title>
 <style>
-:root{--bg:#f3f5f8;--paper:#fff;--ink:#14213d;--mute:#5b6577;--line:#d8dde6;--bar:#1f6f8b;--bar2:#9cc5d4;--curve:#c2410c;--pop:#6b7a99;--ok:#15803d}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1523;--paper:#172036;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3652;--bar:#5fb3d1;--bar2:#2f5b6e;--curve:#fb923c;--pop:#8b9ac0;--ok:#4ade80}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 'Newsreader',Georgia,serif}
-h1,h2,h3,button,select,.tag{font-family:'Archivo','Helvetica Neue',Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.08;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
-h2{font-size:28px;margin:64px 0 12px;letter-spacing:-.01em}
-h3{font-size:19px;margin:26px 0 6px}
-p{margin:0 0 16px}
-.lede{font-size:22px;color:var(--mute)}
-.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:22px 0}
-.box.key{border-left:5px solid var(--bar)}
-.sim{max-width:980px;margin:24px -110px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
-@media(max-width:1000px){.sim{margin:24px 0}}
-.step{font:700 15px 'Archivo',sans-serif;margin:18px 0 8px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-button,select{font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
-button[aria-pressed=true]{background:var(--bar);border-color:var(--bar);color:#fff}
-button:focus-visible,select:focus-visible{outline:3px solid var(--curve);outline-offset:2px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;padding:11px 24px}
-.dsdesc{font-size:16px;color:var(--mute);margin:8px 0 0}
-.dsrow{display:grid;gap:8px}
-.ds{text-align:left;padding:10px 14px;line-height:1.35}
-.ds small{display:block;font:400 13.5px 'Newsreader',serif;opacity:.85}
-canvas{width:100%;display:block}
-.charts{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:20px}
-@media(max-width:760px){.charts{grid-template-columns:1fr}}
-.cap{font:600 14px 'Archivo',sans-serif;margin:0 0 4px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
-.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:14px/1.35 'Archivo',sans-serif}
-.stat b{display:block;font-size:21px}
-#verdict{margin-top:14px;font-size:17px;min-height:52px}
-.note{font-size:15px;color:var(--mute)}
-table{border-collapse:collapse;width:100%;font:14.5px/1.4 'Archivo',sans-serif}
-th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-td.v{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mute)}
-tr.popr td{font-weight:700;background:var(--bg)}
-[hidden]{display:none!important}
-a{color:var(--bar)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
-.say{margin:0 0 10px}.say i{font-style:normal;font:700 13px 'Archivo',sans-serif;color:var(--curve);margin-right:6px}
-ul.rd li{margin-bottom:8px}
-.tl{border-left:3px solid var(--line);padding-left:18px;margin:20px 0}
-.tl h3{margin-top:22px}
-.yr{font:700 14px 'Archivo',sans-serif;color:var(--curve)}
-code,.m{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
-footer{margin-top:60px;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  :root {
+    --ink:       #1a1917;
+    --ink2:      #4a4845;
+    --ink3:      #7a7874;
+    --paper:     #faf9f6;
+    --surface:   #f2f0eb;
+    --accent:    #1a5fa8;
+    --accent2:   #0f6e56;
+    --warm:      #b85c1a;
+    --rule:      #d8d5cc;
+    --serif:     'Georgia', 'Times New Roman', serif;
+    --sans:      'Helvetica Neue', 'Arial', sans-serif;
+    --mono:      'Courier New', monospace;
+    --maxw:      680px;
+    --wide:      820px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+  .wide      { max-width: var(--wide);  margin: 0 auto; padding: 0 1.5rem; }
+
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+    padding: 1.2rem 0;
+  }
+  .site-header .container {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .site-name {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    text-decoration: none;
+  }
+  .site-nav a {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink3);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+  .site-nav a:hover { color: var(--accent); }
+
+  .hero {
+    padding: 5rem 0 3.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-label {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+    max-width: 560px;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--ink2);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 2rem;
+  }
+  .hero-meta {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink3);
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .article-body { padding: 3.5rem 0 5rem; }
+  p { margin-bottom: 1.4rem; }
+  p:last-child { margin-bottom: 0; }
+
+  h2 {
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 3.5rem 0 1.1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink2);
+    margin: 2.5rem 0 0.9rem;
+  }
+
+  .pull {
+    margin: 2.8rem 0;
+    padding: 1.6rem 2rem 1.6rem 1.8rem;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 6px 6px 0;
+  }
+  .pull p {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--ink);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  .aha {
+    margin: 2.8rem 0;
+    padding: 1.5rem 1.8rem;
+    background: #eef6ee;
+    border: 1px solid #b8dbb8;
+    border-radius: 8px;
+  }
+  .aha-label {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.6rem;
+  }
+  .aha p {
+    font-size: 0.95rem;
+    color: #1a3d1a;
+    margin-bottom: 0;
+    line-height: 1.7;
+  }
+
+  /* ── Math Display ── */
+  .math-block {
+    margin: 1.8rem 0;
+    padding: 1.2rem 1.6rem;
+    background: var(--surface);
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+  .math-block table { border-collapse: collapse; width: 100%; }
+  .math-block td {
+    font-size: 0.95rem;
+    color: var(--ink);
+    padding: 0.25rem 0;
+    white-space: nowrap;
+  }
+  .math-block td.label {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--ink3);
+    padding-left: 1.5rem;
+    white-space: normal;
+    width: 45%;
+  }
+  .mi {
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+  .mi sub, sub.mi {
+    font-style: italic;
+    font-size: 0.72em;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-size: 0.82em;
+    line-height: 1.15;
+    margin: 0 0.15em;
+  }
+  .frac .num { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .frac .den { padding-top: 1px; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+  .divider span {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    color: var(--ink3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* References */
+  .references {
+    font-size: 0.84rem;
+    color: var(--ink2);
+    border-top: 1px solid var(--rule);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    line-height: 1.65;
+  }
+  .references h2 {
+    font-size: 1rem;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+    color: var(--ink3);
+    margin-bottom: 1rem;
+  }
+  .references ol {
+    padding-left: 1.4rem;
+  }
+  .references li {
+    margin-bottom: 0.55rem;
+  }
+  .cite-ref {
+    font-family: var(--sans);
+    font-size: 0.72em;
+    color: var(--accent);
+    text-decoration: none;
+    vertical-align: super;
+    margin-left: 0.05em;
+  }
+  .cite-ref:hover { color: var(--warm); }
+  .ref-anchor { scroll-margin-top: 2rem; }
+
+  /* Footnotes (asides, distinct from numbered bibliographic citations) */
+  .footnote-ref {
+    font-family: var(--sans);
+    font-size: 0.85em;
+    color: var(--ink2);
+    text-decoration: none;
+    vertical-align: super;
+    margin-left: 0.05em;
+  }
+  .footnote-ref:hover { color: var(--warm); }
+  .footnotes {
+    font-size: 0.84rem;
+    color: var(--ink2);
+    border-top: 1px solid var(--rule);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    line-height: 1.65;
+  }
+  .footnotes h2 {
+    font-size: 1rem;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+    color: var(--ink3);
+    margin-bottom: 1rem;
+  }
+  .footnotes ol {
+    list-style: none;
+    padding-left: 1.6rem;
+  }
+  .footnotes li {
+    margin-bottom: 0.65rem;
+    position: relative;
+  }
+  .footnote-marker {
+    position: absolute;
+    left: -1.6rem;
+    width: 1.3rem;
+    font-family: var(--sans);
+    color: var(--ink3);
+    text-align: right;
+  }
+  .footnote-back {
+    font-family: var(--sans);
+    text-decoration: none;
+    color: var(--accent);
+    margin-left: 0.4em;
+  }
+  .footnote-back:hover { color: var(--warm); }
+  .fn-anchor { scroll-margin-top: 2rem; }
+
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 0;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink3);
+  }
+  .site-footer .container {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .dropcap::first-letter {
+    float: left;
+    font-size: 3.8rem;
+    line-height: 0.82;
+    margin: 0.08em 0.12em 0 0;
+    color: var(--accent);
+    font-family: var(--serif);
+  }
+  .cone-figure { margin: 2.5rem 0; text-align: center; }
+  .cone-figure figcaption {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink3);
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  /* ── Application cards ── */
+  .app-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.8rem 0 2.4rem;
+  }
+  @media(max-width:600px){ .app-grid { grid-template-columns: 1fr; } }
+  .app-card {
+    padding: 1.1rem 1.3rem;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--warm);
+  }
+  .app-card-title {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--warm);
+    margin-bottom: 0.4rem;
+  }
+  .app-card p {
+    font-size: 0.85rem;
+    color: var(--ink2);
+    margin-bottom: 0;
+    line-height: 1.65;
+  }
+
+  /* ── Greek method visuals ── */
+  .greek-figure {
+    margin: 2rem 0 0.5rem;
+    text-align: center;
+  }
+  .greek-figure figcaption {
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    color: var(--ink3);
+    margin-top: 0.7rem;
+    font-style: italic;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.55;
+  }
+  .greek-figure svg { max-width: 100%; }
+
+  /* ── Share bar ── */
+  .share-bar {
+    margin: 2.2rem 0 0;
+    padding: 1.2rem 1.5rem;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .share-bar-label {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-right: 0.2rem;
+    flex-shrink: 0;
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 5px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+  }
+  .share-btn:hover { opacity: 0.82; color: inherit; }
+  .share-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .share-btn.twitter  { background: #000;    color: #fff; }
+  .share-btn.linkedin { background: #0a66c2; color: #fff; }
+  .share-btn.whatsapp { background: #25d366; color: #fff; }
+  .share-btn.email    { background: var(--ink2); color: #fff; }
+
+  /* ── Author bio ── */
+  .author-bio {
+    margin: 3rem 0;
+    padding: 1.8rem 2rem;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    display: flex;
+    gap: 1.3rem;
+    align-items: flex-start;
+  }
+  .author-bio-initial {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--accent);
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .author-bio-label {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 0.5rem;
+  }
+  .author-bio p {
+    font-size: 0.92rem;
+    color: var(--ink2);
+    margin-bottom: 0;
+    line-height: 1.68;
+  }
+
+  @media(max-width: 640px) {
+    html { font-size: 16px; }
+    h2   { font-size: 1.25rem; }
+    .hero h1 { font-size: 1.9rem; }
+    .author-bio { flex-direction: column; }
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--warm); }
+
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--accent);
+    width: 0%;
+    z-index: 999;
+    transition: width 0.1s linear;
+  }
+  :root{--bar:var(--accent);--pop:var(--ink3);--curve:var(--warm);--mute:var(--ink3);--line:var(--rule)}
+  .dropcap{margin-bottom:1.4rem}
+  .sim{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1.6rem;margin:2.2rem 0;font-family:var(--sans);font-size:.88rem;line-height:1.5}
+  .step{font-weight:700;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:1.4rem 0 .5rem}
+  .pills{display:flex;flex-wrap:wrap;gap:.5rem}
+  button{font-family:var(--sans);font-size:.82rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:.5rem .9rem;cursor:pointer;line-height:1.35}
+  button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .go{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700;padding:.6rem 1.4rem}
+  .dsrow{display:grid;gap:.5rem}.ds{text-align:left}
+  .ds small{display:block;font-family:var(--serif);font-size:.8rem;opacity:.85}
+  canvas{width:100%;display:block}
+  .charts{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem;margin-top:1.3rem}
+  @media(max-width:700px){.charts{grid-template-columns:1fr}}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:600px){.two{grid-template-columns:1fr}}
+  .cap{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--ink2);margin:0 0 .3rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;margin-top:1rem}
+  .stat{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:.6rem .8rem;font-family:var(--sans);font-size:.76rem;line-height:1.35;color:var(--ink3)}
+  .stat b{display:block;font-size:1.25rem;color:var(--ink);font-weight:600}
+  #verdict{margin-top:1rem;font-family:var(--serif);font-size:.98rem;min-height:3rem;line-height:1.7}
+  .note{font-family:var(--sans);font-size:.78rem;color:var(--ink3)}
+  .readmore{font-family:var(--sans);font-size:.78rem;color:var(--ink3);margin-top:-.6rem}
+  .box{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:1rem 1.3rem;margin:.6rem 0}
+  .box p{margin-bottom:.8rem;font-family:var(--serif);font-size:.95rem;line-height:1.7;color:var(--ink)}
+  .m{font-style:italic}
+  .sim table{border-collapse:collapse;width:100%}
+  .sim th,.sim td{border-bottom:1px solid var(--rule);padding:.4rem .5rem;text-align:left;vertical-align:top;font-family:var(--sans);font-size:.8rem}
+  .sim td.v{font-family:var(--mono);font-size:.74rem;color:var(--ink3)}
+  .sim tr.popr td{font-weight:700;background:var(--paper)}
+  [hidden]{display:none!important}
+  .aha ol{margin-left:1.2rem;font-size:.95rem;color:#1a3d1a;line-height:1.7}
+  .aha li{margin-bottom:.5rem}
+  .references ul{padding-left:1.4rem}
+  .references li{margin-bottom:.55rem}
+  .demo{margin:1.8rem 0;padding:1.2rem 1.4rem;background:var(--surface);border-radius:6px}
 </style>
 </head>
 <body>
-<main>
-<h1>Why averages behave: watch a sampling distribution form</h1>
-<p class="lede">Pick a few values from a big pile of real data and take their average. Do it again and you get a different average. What do all those averages look like when you put them together? Let us find out by actually doing it.</p>
-<div class="box"><b>Four everyday words used on this page</b><br>
-<b>Population</b>: the full pile of data. <b>Sample</b>: a few values picked from that pile. <b>Average</b> (also called the mean; written μ for the population): add everything up and divide by how many there are. <b>Spread</b> (also called standard deviation, SD; written σ for the population): how far values typically sit from the average. A small spread means the values are bunched together.</div>
-<h2>Experiment 1: six samples, by hand</h2>
+<div id="progress"></div>
+<header class="site-header"><div class="container">
+<a href="#" class="site-name">Dinesh Kumar</a>
+<nav class="site-nav"><a href="#">Research</a><a href="#">Teaching</a><a href="#">Blog</a></nav>
+</div></header>
+<section class="hero"><div class="container">
+<div class="hero-label">Statistics · Simulation · History</div>
+<h1>Why Averages Behave:<br>Watching a Bell Form</h1>
+<p class="hero-sub">Pick a few values from a pile of real data, average them, and repeat. The averages quietly line up into a bell, whatever the data looked like.</p>
+<div class="hero-meta"><span>Dinesh Kumar</span><span>·</span><span>December 2026</span><span>·</span><span>15 min read</span></div>
+</div></section>
+<article class="article-body">
+<div class="container">
+<p class="dropcap">Pick a few values from a big pile of real data and take their average. Do it again and you get a different average. What do all those averages look like when you put them together? This page answers that question by actually doing it, slowly at first and then thousands of times, with data that real people collected.</p>
+<div class="pull"><p>An average is a number that wobbles from sample to sample. The shape of that wobble turns out to be one of the most useful shapes in all of statistics.</p></div>
+<p>Four everyday words will be used throughout. They are simple, but it helps to have them in one place.</p>
+<div class="app-grid">
+<div class="app-card"><div class="app-card-title">Population</div><p>The full pile of data we are interested in.</p></div>
+<div class="app-card"><div class="app-card-title">Sample</div><p>A few values picked from that pile.</p></div>
+<div class="app-card"><div class="app-card-title">Average (mean, μ)</div><p>Add everything up and divide by how many there are. μ is the population’s average.</p></div>
+<div class="app-card"><div class="app-card-title">Spread (SD, σ)</div><p>How far values typically sit from the average. A small spread means the values are bunched together. σ is the population’s spread.</p></div>
+</div>
+<h2>I. Experiment 1: Six Samples, by Hand</h2>
 <p>We start slowly, with just six samples. Choose a population and a sample size, press the button, and four steps will appear. Read them one by one.</p>
+</div>
+<div class="wide">
 <section class="sim" aria-label="Six-sample walkthrough">
 <div class="step">Step 1. Look at the whole population: its average (μ) and its spread (σ)</div>
 <div class="pills" id="wds"></div>
@@ -87,12 +579,12 @@ footer{margin-top:60px;font-size:15px;color:var(--mute);border-top:1px solid var
 <div class="box key" id="w4"></div>
 </div>
 </section>
-
-<h2>Experiment 2: now thousands of samples</h2>
-<p>Six samples gave us a hint. Now repeat the same thing thousands of times and watch the pile of sample averages build up. Pick a population, a sample size, and how many samples to draw. Then press Generate. Each sample means picking <span class="m">n</span> values at random and noting their average. After each pick the value goes back into the pile, so it can be picked again.</p>
-</main>
-
-<main style="padding-top:0;padding-bottom:0">
+</div>
+<div class="container">
+<h2>II. Experiment 2: Thousands of Samples</h2>
+<p>Six samples gave us a hint. Now repeat the same thing thousands of times and watch the pile of sample averages build up. Pick a population, a sample size, and how many samples to draw. Then press Generate. Each sample means picking <span class="mi">n</span> values at random and noting their average. After each pick the value goes back into the pile, so it can be picked again.</p>
+</div>
+<div class="wide">
 <section class="sim" aria-label="Sampling distribution simulator">
 <div class="step">1. Choose a real population</div>
 <div class="dsrow" id="dsrow"></div>
@@ -112,101 +604,138 @@ footer{margin-top:60px;font-size:15px;color:var(--mute);border-top:1px solid var
 <div class="stats" id="stats"></div>
 <div id="verdict" aria-live="polite"></div>
 </section>
-</main>
-
-<main style="padding-top:0">
-<h2>What we found</h2>
+</div>
+<div class="container">
+<h2>III. What We Found</h2>
 <p>Every sample average we collected went into one pile. That pile has a name: the <b>sampling distribution</b> of the average. In both experiments it showed the same three things.</p>
-<div class="box key"><ol style="margin:0;padding-left:20px">
+<div class="aha"><div class="aha-label">Three facts</div><ol>
 <li><b>Centre.</b> The pile is centred on the population average μ. Sampling does not push the average up or down.</li>
 <li><b>Narrower.</b> The averages are far less spread out than the original values. Their spread is σ ÷ √n. Statisticians call this the <i>standard error</i>, the typical size of the error you make when you use one sample average to guess μ. To halve the error you need four times as many values.</li>
 <li><b>Bell-shaped.</b> For a large enough n the pile forms a bell (the normal curve), even when the population is lopsided or has two humps.</li>
 </ol></div>
 <p>Why does this matter? Because it tells you how far your one sample average is likely to be from the truth. Without it an average is just a number. With it, the average comes with an honest margin of error. Fact 3 is called the <b>Central Limit Theorem</b>. The next section explains where it comes from.</p>
 
-<h2>Why a bell? The idea behind it</h2>
+<h2>IV. Why a Bell? The Idea Behind It</h2>
 <h3>The simple picture</h3>
 <p>An average is made of many small contributions: each of the n values adds just 1/n of the total. Some nudge it up, some nudge it down, and none dominates. When many small independent nudges add up, the result is nearly always a bell. Galton’s bean machine (see the stories below) is this idea made of wood and metal balls.</p>
 <h3>The spread: why ÷ √n?</h3>
 <p>Think of the spread as “wobble”. Independent wobbles do not add in a straight line. They add like the sides of a right triangle (Pythagoras): the total wobble of n values is σ × √n, not σ × n. Dividing by n to get the average leaves σ × √n ÷ n = σ ÷ √n.</p>
+<div class="math-block"><table>
+<tr><td>Spread of one value</td><td class="label">σ</td></tr>
+<tr><td>Spread of a sum of n values</td><td class="label">σ × √n (wobbles add like sides of a right triangle)</td></tr>
+<tr><td>Spread of the average</td><td class="label">σ × √n ÷ n = <b>σ ÷ √n</b></td></tr></table></div>
 <h3>The shape: the “fingerprint” trick</h3>
 <p>Here is the real reason, in five small steps. You do not need to follow every symbol. The story is what matters.</p>
-<div class="box">
+<div class="aha"><div class="aha-label">The fingerprint argument</div>
 <p><b>Step A. Every shape has a fingerprint.</b> A sound can be split into pure notes. In the same way, any distribution can be split into pure waves, and the strength of each wave is a number. List those strengths and you get a curve, φ(t), the distribution’s <i>fingerprint</i> (its proper name is the characteristic function, a cousin of the Fourier transform). Two different shapes never share a fingerprint, so if two fingerprints match, the shapes match.</p>
 <p><b>Step B. Adding values multiplies fingerprints.</b> Working out the shape of a sum directly is messy. In fingerprint form it is easy: for independent values you just multiply the fingerprints. So a sum of n picks has the fingerprint φ(t) multiplied by itself n times, φ(t)ⁿ.</p>
-<p><b>Step C. Near the centre, all fingerprints look alike.</b> Subtract the average and divide by the spread, so every population has average 0 and spread 1. Then, for small t, every fingerprint looks like <span class="m">1 − t²/2 + (tiny terms)</span>. The t² piece carries the spread, which we fixed at 1. Everything else about the shape, such as lopsidedness or two humps or heavy tails, hides in the tiny terms.</p>
-<p><b>Step D. Averaging makes the tiny terms vanish.</b> For the average of n picks we look at t divided by √n. The fingerprint becomes about <span class="m">(1 − t²/(2n) + tiny/n√n)ⁿ</span>. Now use the same fact as in compound interest: <span class="m">(1 − a/n)ⁿ</span> settles down to <span class="m">e<sup>−a</sup></span> as n grows. The tiny terms are divided by an even bigger number and disappear. What remains is <span class="m">e<sup>−t²/2</sup></span>.</p>
+<p><b>Step C. Near the centre, all fingerprints look alike.</b> Subtract the average and divide by the spread, so every population has average 0 and spread 1. Then, for small t, every fingerprint looks like <span class="mi">1 − t²/2 + (tiny terms)</span>. The t² piece carries the spread, which we fixed at 1. Everything else about the shape, such as lopsidedness or two humps or heavy tails, hides in the tiny terms.</p>
+<p><b>Step D. Averaging makes the tiny terms vanish.</b> For the average of n picks we look at t divided by √n. The fingerprint becomes about <span class="mi">(1 − t²/(2n) + tiny/n√n)ⁿ</span>. Now use the same fact as in compound interest: <span class="mi">(1 − a/n)ⁿ</span> settles down to <span class="mi">e<sup>−a</sup></span> as n grows. The tiny terms are divided by an even bigger number and disappear. What remains is <span class="mi">e<sup>−t²/2</sup></span>.</p>
 <p><b>Step E. That is the bell’s fingerprint.</b> It is exactly the fingerprint of the normal curve. Since a fingerprint identifies a shape, the pile of averages must be turning into the bell.</p>
 </div>
+<div class="math-block"><table>
+<tr><td>Fingerprint of one standardised value</td><td class="label">φ(t) ≈ 1 − t²/2 + tiny terms</td></tr>
+<tr><td>Fingerprint of the standardised average</td><td class="label">φ(t/√n)ⁿ ≈ (1 − t²/2n)ⁿ</td></tr>
+<tr><td>As n grows</td><td class="label">→ e<sup>−t²/2</sup></td></tr>
+<tr><td>Fingerprint of the bell curve</td><td class="label"><b>e<sup>−t²/2</sup></b>, the same</td></tr></table></div>
 <p>In everyday words: whatever odd shape the population had, all its odd details were stored in tiny terms, and averaging divides those terms away. Only the centre and the spread survive. That is why the bell is “universal” and why you saw the same bell from horse kicks, flowers and light.</p>
-<div class="box"><b>How large must n be?</b> The more lopsided the population, the larger n has to be before the bell appears. The gap between the pile and the bell shrinks roughly like 1 ÷ √n (this is the Berry–Esseen theorem). Try n = 2 and n = 100 on the horse-kick data, and then on Newcomb’s data with its outliers, and compare.</div>
+<div class="pull"><p><b>How large must n be?</b> The more lopsided the population, the larger n has to be before the bell appears. The gap between the pile and the bell shrinks roughly like 1 ÷ √n (this is the Berry–Esseen theorem). Try n = 2 and n = 100 on the horse-kick data, and then on Newcomb’s data with its outliers, and compare.</p></div>
 
-<h2>A curious exception: the spinning lamp</h2>
+<h2>V. A Curious Exception: The Spinning Lamp</h2>
 <p>The bell is not magic. It needs one thing: the extreme values must not be <i>endlessly</i> extreme. Here is a case where they are.</p>
 <p>Put a lamp one metre from a long straight wall and spin it so that it stops at a random angle each time. Note where the beam lands on the wall. Most spots land near the middle. But now and then the beam points almost parallel to the wall, and the spot lands a kilometre away, or a thousand kilometres away. This pattern is called the <b>Cauchy distribution</b>, after the French mathematician Augustin-Louis Cauchy.</p>
 <p>These huge spots are rare, but not rare enough. When one arrives it is so huge that it drags the whole average with it. So the average never settles down, however many spots you add in. The surprising fact is that the average of 100 lamp spots is just as wild as a single spot. Averaging does not calm anything here, so the pile never becomes narrower and never turns into a bell.</p>
 <p>Compare Newcomb’s light data: its worst outlier, −44, was large but limited. The lamp has no limit at all. Mathematicians say the Cauchy distribution has no finite spread, and the Central Limit Theorem needs a finite spread. Watch the difference below. Both lines show the running average as more values arrive.</p>
-<div class="box">
+<div class="demo">
 <div class="two"><div><p class="cap">Dice rolls: the average settles at 3.5 (dashed line)</p><canvas id="rc1" height="190"></canvas></div>
 <div><p class="cap">Lamp spots: the average never settles</p><canvas id="rc2" height="190"></canvas></div></div>
 <p style="margin:12px 0 0"><button id="rcb">Run again</button> <span class="note">Each run draws 3,000 values. Run the lamp a few times: the jumps come at random moments.</span></p>
 </div>
 <p>The lesson: before trusting an average, ask whether the data can have wildly extreme values. Some real quantities, such as the sizes of some floods or fortunes, are heavy-tailed enough that averages can mislead.</p>
 
-<h2>Historical context</h2>
+
+<h2>VI. Historical Context</h2>
 <p>Ideas have histories, and the histories make them easier to remember. Each item below is a short story behind something you used on this page. Under each one are links for reading more.</p>
-<div class="tl">
-<span class="yr">1733</span><h3>The gambler’s coins</h3>
+
+<h3>1733 · The gambler’s coins</h3>
 <p>It began with gamblers. Abraham de Moivre, a French mathematician living in London, was asked how many heads you should expect when a coin is tossed many times. The exact answer was a long, ugly sum. He noticed that the possible counts, drawn as bars, trace a smooth hill, and he found the formula for that hill. It was the first glimpse of the bell curve. Every toss is a small nudge up or down, just like the values in one of our samples.</p>
-<p class="note"><b>Read more:</b> <a href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">MacTutor biography of de Moivre</a> · <a href="https://en.wikipedia.org/wiki/De_Moivre%E2%80%93Laplace_theorem" target="_blank" rel="noopener">de Moivre–Laplace theorem</a> · Book: David Bellhouse, <i>Abraham De Moivre: Setting the Stage for Classical Probability and Its Applications</i> (2011).</p>
+<p class="readmore">Read more online: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">MacTutor biography of de Moivre</a> · <a href="https://en.wikipedia.org/wiki/De_Moivre%E2%80%93Laplace_theorem" target="_blank" rel="noopener">de Moivre–Laplace theorem</a></p>
 
-<span class="yr">1810 – 1920</span><h3>How the theorem got its name</h3>
+<h3>1810 – 1920 · How the theorem got its name</h3>
 <p>Almost eighty years later the Frenchman Pierre-Simon Laplace showed that the hill is not special to coins. Add up many small independent things of almost any kind and the hill appears. Astronomers loved this, because it explained why repeated measurements of a star’s position scatter in a bell shape. In 1901 the Russian mathematician Aleksandr Lyapunov gave a strict proof. In 1920 George Pólya called the result the <i>central</i> limit theorem, meaning that it sits at the centre of probability theory.</p>
-<p class="note"><b>Read more:</b> <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/" target="_blank" rel="noopener">Laplace</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lyapunov/" target="_blank" rel="noopener">Lyapunov</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Polya/" target="_blank" rel="noopener">Pólya</a> (all MacTutor, University of St Andrews) · <a href="https://en.wikipedia.org/wiki/Central_limit_theorem" target="_blank" rel="noopener">Central limit theorem, with a history section</a> · Book: Stephen Stigler, <i>The History of Statistics</i> (1986).</p>
+<p class="readmore">Read more online: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/" target="_blank" rel="noopener">Laplace</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lyapunov/" target="_blank" rel="noopener">Lyapunov</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Polya/" target="_blank" rel="noopener">Pólya</a> (all MacTutor, University of St Andrews) · <a href="https://en.wikipedia.org/wiki/Central_limit_theorem" target="_blank" rel="noopener">Central limit theorem, with a history section</a></p>
 
-<span class="yr">1870s</span><h3>The bean machine</h3>
-<p>Francis Galton built a board covered with pegs. A ball dropped from the top bounces left or right at every peg, and the balls pile up in slots at the bottom. Each bounce is a small nudge. After hundreds of balls, a bell appears. Galton admired this “law of error” so much that he wrote that the Greeks would have made a god of it, had they known it.</p>
-<p class="note"><b>Read more:</b> <a href="https://en.wikipedia.org/wiki/Galton_board" target="_blank" rel="noopener">Galton board</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galton/" target="_blank" rel="noopener">MacTutor biography of Galton</a> · <a href="https://galton.org" target="_blank" rel="noopener">galton.org</a>, an archive of his writings, including <i>Natural Inheritance</i> (1889).</p>
+<h3>1870s · The bean machine</h3>
+<p>Francis Galton built a board covered with pegs. A ball dropped from the top bounces left or right at every peg, and the balls pile up in slots at the bottom. Each bounce is a small nudge. After hundreds of balls, a bell appears. Galton admired this “law of error” so much that he wrote that the Greeks would have made a god of it, had they known it.<a class="cite-ref" href="#ref-12">[12]</a></p>
+<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Galton_board" target="_blank" rel="noopener">Galton board</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galton/" target="_blank" rel="noopener">MacTutor biography of Galton</a> · <a href="https://galton.org" target="_blank" rel="noopener">galton.org</a>, an archive of his writings, including <i>Natural Inheritance</i> (1889).</p>
 
-<span class="yr">1882</span><h3>The astronomer’s light</h3>
-<p>Simon Newcomb, an astronomer in Washington, timed a flash of light travelling to a distant mirror and back, about 7,442 metres in all. He repeated the measurement 66 times. His readings clustered tightly, but two went badly wrong. Yet his <i>average</i> was excellent. Averaging is how scientists turn shaky measurements into a careful result. His data are in the simulator.</p>
-<p class="note"><b>Read more:</b> <a href="https://en.wikipedia.org/wiki/Simon_Newcomb" target="_blank" rel="noopener">Simon Newcomb</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newcomb/" target="_blank" rel="noopener">MacTutor biography</a> · Paper: Stephen Stigler (1977), Do robust estimators work with real data?, <i>Annals of Statistics</i> 5(6), which analyses Newcomb’s measurements.</p>
+<h3>1882 · The astronomer’s light</h3>
+<p>Simon Newcomb, an astronomer in Washington, timed a flash of light travelling to a distant mirror and back, about 7,442 metres in all. He repeated the measurement 66 times. His readings clustered tightly, but two went badly wrong. Yet his <i>average</i> was excellent. Averaging is how scientists turn shaky measurements into a careful result.<a class="cite-ref" href="#ref-5">[5]</a> His data are in the simulator.</p>
+<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Simon_Newcomb" target="_blank" rel="noopener">Simon Newcomb</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newcomb/" target="_blank" rel="noopener">MacTutor biography</a></p>
 
-<span class="yr">1898</span><h3>Soldiers and horses</h3>
-<p>The Prussian statistician Ladislaus Bortkiewicz counted soldiers killed by a horse’s kick in 14 army corps over 20 years. Most corps-years had no deaths at all, a few had one or two, and almost none had four. The counts look nothing like a bell. Yet the average of many such counts does become a bell, which you can see with the horse-kick data.</p>
-<p class="note"><b>Read more:</b> <a href="https://en.wikipedia.org/wiki/Ladislaus_Bortkiewicz" target="_blank" rel="noopener">Ladislaus Bortkiewicz</a> · <a href="https://en.wikipedia.org/wiki/Poisson_distribution" target="_blank" rel="noopener">Poisson distribution</a>, which uses the horse-kick example · Original: Bortkiewicz (1898), <i>Das Gesetz der kleinen Zahlen</i>.</p>
+<h3>1898 · Soldiers and horses</h3>
+<p>The Prussian statistician Ladislaus Bortkiewicz counted soldiers killed by a horse’s kick in 14 army corps over 20 years.<a class="cite-ref" href="#ref-11">[11]</a> Most corps-years had no deaths at all, a few had one or two, and almost none had four. The counts look nothing like a bell. Yet the average of many such counts does become a bell, which you can see with the horse-kick data.</p>
+<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Ladislaus_Bortkiewicz" target="_blank" rel="noopener">Ladislaus Bortkiewicz</a> · <a href="https://en.wikipedia.org/wiki/Poisson_distribution" target="_blank" rel="noopener">Poisson distribution</a>, which uses the horse-kick example</p>
 
-<span class="yr">1908</span><h3>The brewer who hid his name</h3>
-<p>William Gosset worked at the Guinness brewery in Dublin, where he had to judge barley from just a handful of samples. The brewery did not allow its staff to publish under their own names, so he signed his paper “Student”. He showed that when you have only a few values, the averages are a little more spread out than a perfect bell, and he worked out the exact shape. Today it is called Student’s t, and nearly every student of statistics meets it.</p>
-<p class="note"><b>Read more:</b> <a href="https://en.wikipedia.org/wiki/William_Sealy_Gosset" target="_blank" rel="noopener">William Sealy Gosset</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gosset/" target="_blank" rel="noopener">MacTutor biography</a> · <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" target="_blank" rel="noopener">Student’s t-distribution</a> · Article: Stephen Ziliak (2008), Guinnessometrics, <i>Journal of Economic Perspectives</i> 22(4), 199–216 · Book: David Salsburg, <i>The Lady Tasting Tea</i> (2001).</p>
+<h3>1908 · The brewer who hid his name</h3>
+<p>William Gosset worked at the Guinness brewery in Dublin, where he had to judge barley from just a handful of samples. The brewery did not allow its staff to publish under their own names, so he signed his paper “Student”.<a class="cite-ref" href="#ref-6">[6]</a> He showed that when you have only a few values, the averages are a little more spread out than a perfect bell, and he worked out the exact shape. Today it is called Student’s t, and nearly every student of statistics meets it.</p>
+<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/William_Sealy_Gosset" target="_blank" rel="noopener">William Sealy Gosset</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gosset/" target="_blank" rel="noopener">MacTutor biography</a> · <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution" target="_blank" rel="noopener">Student’s t-distribution</a></p>
 
-<span class="yr">1910</span><h3>Counting sparks</h3>
-<p>In Manchester, Ernest Rutherford and Hans Geiger watched tiny flashes on a screen, each one made by a particle thrown out by a radioactive atom. They counted the flashes in 2,608 slices of 7.5 seconds. The counts were irregular and lopsided, yet they followed a precise law, which showed that radioactive decay is truly random. Their counts are in the simulator.</p>
-<p class="note"><b>Read more:</b> <a href="https://en.wikipedia.org/wiki/Hans_Geiger" target="_blank" rel="noopener">Hans Geiger</a> · <a href="https://en.wikipedia.org/wiki/Ernest_Rutherford" target="_blank" rel="noopener">Ernest Rutherford</a> · Paper: Rutherford and Geiger (1910), The probability variations in the distribution of α particles, <i>Philosophical Magazine</i> 20, 698–707.</p>
+<h3>1910 · Counting sparks</h3>
+<p>In Manchester, Ernest Rutherford and Hans Geiger watched tiny flashes on a screen, each one made by a particle thrown out by a radioactive atom. They counted the flashes in 2,608 slices of 7.5 seconds. The counts were irregular and lopsided, yet they followed a precise law, which showed that radioactive decay is truly random.<a class="cite-ref" href="#ref-8">[8]</a> Their counts are in the simulator.</p>
+<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Hans_Geiger" target="_blank" rel="noopener">Hans Geiger</a> · <a href="https://en.wikipedia.org/wiki/Ernest_Rutherford" target="_blank" rel="noopener">Ernest Rutherford</a></p>
 
-<span class="yr">1936</span><h3>The flower garden</h3>
-<p>The botanist Edgar Anderson measured iris flowers of three kinds in Canada’s Gaspé Peninsula, and Ronald Fisher used the measurements to show how to tell the species apart. Mix the petal lengths of all three kinds and you get two humps, one for small petals and one for large. Even from that two-humped pile, the averages of enough flowers form a single bell.</p>
-<p class="note"><b>Read more:</b> <a href="https://en.wikipedia.org/wiki/Iris_flower_data_set" target="_blank" rel="noopener">The iris data set</a> · <a href="https://en.wikipedia.org/wiki/Ronald_Fisher" target="_blank" rel="noopener">Ronald Fisher</a> · Papers: Anderson (1935), The irises of the Gaspé Peninsula, <i>Bulletin of the American Iris Society</i> 59, 2–5; Fisher (1936), The use of multiple measurements in taxonomic problems, <i>Annals of Eugenics</i> 7(2), 179–188.</p>
+<h3>1936 · The flower garden</h3>
+<p>The botanist Edgar Anderson measured iris flowers of three kinds in Canada’s Gaspé Peninsula,<a class="cite-ref" href="#ref-9">[9]</a> and Ronald Fisher used the measurements to show how to tell the species apart.<a class="cite-ref" href="#ref-10">[10]</a> Mix the petal lengths of all three kinds and you get two humps, one for small petals and one for large. Even from that two-humped pile, the averages of enough flowers form a single bell.</p>
+<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Iris_flower_data_set" target="_blank" rel="noopener">The iris data set</a> · <a href="https://en.wikipedia.org/wiki/Ronald_Fisher" target="_blank" rel="noopener">Ronald Fisher</a></p>
 
-<span class="yr">1850s</span><h3>The curve that breaks the rule</h3>
+<h3>1850s · The curve that breaks the rule</h3>
 <p>The spinning-lamp distribution carries the name of Augustin-Louis Cauchy, who studied it while thinking about how to combine measurements. It is the standard example of a case where averaging fails.</p>
-<p class="note"><b>Read more:</b> <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" target="_blank" rel="noopener">Cauchy distribution</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/" target="_blank" rel="noopener">MacTutor biography of Cauchy</a>.</p>
-</div>
+<p class="readmore">Read more online: <a href="https://en.wikipedia.org/wiki/Cauchy_distribution" target="_blank" rel="noopener">Cauchy distribution</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/" target="_blank" rel="noopener">MacTutor biography of Cauchy</a>.</p>
 
-<h3>General reading and videos</h3>
-<ul class="rd">
+<div class="aha">
+  <div class="aha-label">FINAL THOUGHT</div>
+  <p>Single values wander. Averages calm down, centre themselves on the truth, and fall into a bell, whatever the data looked like. That is why a few well-chosen samples can say something trustworthy about a whole population. The spinning lamp is a reminder that the promise has fine print.</p>
+</div>
+<div class="divider"><span>∎</span></div>
+<div class="references"><h2>Read more online</h2>
+<ul>
 <li><a href="https://www.youtube.com/watch?v=zeJD6dqJ5lo" target="_blank" rel="noopener">3Blue1Brown: But what is the Central Limit Theorem?</a> A beautiful visual video.</li>
 <li><a href="https://seeing-theory.brown.edu" target="_blank" rel="noopener">Seeing Theory (Brown University)</a>. Interactive pages on probability and statistics.</li>
 <li><a href="https://www.khanacademy.org/math/statistics-probability/sampling-distributions-library" target="_blank" rel="noopener">Khan Academy: sampling distributions</a>. Free lessons with practice questions.</li>
 <li><a href="https://mathshistory.st-andrews.ac.uk" target="_blank" rel="noopener">MacTutor History of Mathematics</a>. Free biographies of mathematicians and statisticians.</li>
 <li>Books: David Salsburg, <i>The Lady Tasting Tea</i> (2001), the easiest read; Stephen Stigler, <i>The Seven Pillars of Statistical Wisdom</i> (2016), short and thoughtful; Stephen Stigler, <i>The History of Statistics</i> (1986), the deeper history.</li>
 </ul>
-
-<h2>About the data</h2>
-<p class="note">Horse-kick deaths: Bortkiewicz (1898), <i>Das Gesetz der kleinen Zahlen</i>, 280 corps-years. Alpha-particle counts: Rutherford, Geiger and Bateman (1910), 2,608 intervals. Iris petal length: Fisher (1936), 150 flowers, all three species pooled. Speed of light: Newcomb (1882), 66 passage times, recorded as nanoseconds above 24,800. If you spot a value that disagrees with an original source, please open an issue.</p>
-<footer>Everything on this page runs in your browser. No data is sent anywhere.</footer>
-</main>
-
+</div>
+<div class="references"><h2>References</h2>
+<ol>
+<li id="ref-1" class="ref-anchor">Salsburg, D. <em>The Lady Tasting Tea: How Statistics Revolutionized Science in the Twentieth Century</em>. W. H. Freeman, New York, 2001.</li>
+<li id="ref-2" class="ref-anchor">Stigler, S. M. <em>The History of Statistics: The Measurement of Uncertainty before 1900</em>. Harvard University Press, 1986.</li>
+<li id="ref-3" class="ref-anchor">Stigler, S. M. <em>The Seven Pillars of Statistical Wisdom</em>. Harvard University Press, 2016.</li>
+<li id="ref-4" class="ref-anchor">Bellhouse, D. <em>Abraham De Moivre: Setting the Stage for Classical Probability and Its Applications</em>. CRC Press, 2011.</li>
+<li id="ref-5" class="ref-anchor">Stigler, S. M. “Do robust estimators work with real data?” <em>Annals of Statistics</em> 5(6), 1977. (Analyses Newcomb’s measurements.)</li>
+<li id="ref-6" class="ref-anchor">“Student” (W. S. Gosset). “The probable error of a mean.” <em>Biometrika</em> 6(1), 1–25, 1908.</li>
+<li id="ref-7" class="ref-anchor">Ziliak, S. T. “Retrospectives: Guinnessometrics: The Economic Foundation of ‘Student’s’ t.” <em>Journal of Economic Perspectives</em> 22(4), 199–216, 2008.</li>
+<li id="ref-8" class="ref-anchor">Rutherford, E. and Geiger, H. “The probability variations in the distribution of α particles.” <em>Philosophical Magazine</em> 20, 698–707, 1910.</li>
+<li id="ref-9" class="ref-anchor">Anderson, E. “The irises of the Gaspé Peninsula.” <em>Bulletin of the American Iris Society</em> 59, 2–5, 1935.</li>
+<li id="ref-10" class="ref-anchor">Fisher, R. A. “The use of multiple measurements in taxonomic problems.” <em>Annals of Eugenics</em> 7(2), 179–188, 1936.</li>
+<li id="ref-11" class="ref-anchor">von Bortkiewicz, L. <em>Das Gesetz der kleinen Zahlen</em>. Teubner, Leipzig, 1898.</li>
+<li id="ref-12" class="ref-anchor">Galton, F. <em>Natural Inheritance</em>. Macmillan, London, 1889.</li>
+</ol>
+</div>
+<div class="references"><h2>About the data</h2>
+<p>Horse-kick deaths: Bortkiewicz (1898), 280 corps-years. Alpha-particle counts: Rutherford, Geiger and Bateman (1910), 2,608 intervals. Iris petal length: Fisher (1936), 150 flowers, all three species pooled. Speed of light: Newcomb (1882), 66 passage times, recorded as nanoseconds above 24,800. If you spot a value that disagrees with an original source, please open an issue.</p>
+</div>
+<div class="author-bio">
+  <div class="author-bio-initial">D</div>
+  <div>
+    <div class="author-bio-label">About the Author</div>
+    <p><strong>Dinesh Kumar</strong> is Faculty In-Charge of Mathematics &amp; Applied Sciences at Bhartiya Skill Development University, Jaipur, Rajasthan. His research lies in spectral graph theory, networked dynamical systems and mathematical biology. He is equally passionate about the history of science and mathematics, and about making abstract ideas visible and discoverable for students. His teaching is built around a “necessity-first” philosophy: formal definitions arrive only after a student has felt the need for them. He holds a PhD from IIT Guwahati, completed postdoctoral research at IISc Bengaluru, and has taught at IIT Guwahati, NIT Jalandhar, BML Munjal University, IISc Bengaluru and NIIT University.</p>
+  </div>
+</div>
+</div>
+</article>
+<footer class="site-footer"><div class="container"><span>© 2026 Dinesh Kumar</span><span>Mathematics · Pedagogy · Cosmos</span></div></footer>
 <script>
 // ---------- Real datasets ----------
 function expand(freq){var a=[];freq.forEach(function(c,k){for(var i=0;i<c;i++)a.push(k)});return a}
@@ -236,13 +765,13 @@ function npdf(x,m,s){return Math.exp(-0.5*Math.pow((x-m)/s,2))/(s*Math.sqrt(2*Ma
 var means=[],sums={s:0,q:0,c:0},P=null,B=41,bins=null,lo=0,hi=1;
 
 // ---------- Drawing ----------
-function setup(c){var r=window.devicePixelRatio||1,w=c.clientWidth,h=c.getAttribute('height')|0;c.width=w*r;c.height=h*r;var x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
+function setup(c){var r=window.devicePixelRatio||1,w=c.clientWidth,h;if(!c.dataset.h)c.dataset.h=c.getAttribute('height');h=+c.dataset.h;c.style.height=h+'px';c.width=w*r;c.height=h*r;var x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
-function axes(g,a,b,pad){var x=g.x;x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(pad.l,g.h-pad.b);x.lineTo(g.w-pad.r,g.h-pad.b);x.stroke();x.fillStyle=css('--mute');x.font='12px Archivo,sans-serif';x.textAlign='center';for(var i=0;i<=4;i++){var v=a+(b-a)*i/4,px=pad.l+(g.w-pad.l-pad.r)*i/4;x.fillText(Math.abs(v)<100?(+v.toFixed(2)):Math.round(v),px,g.h-pad.b+16)}}
+function axes(g,a,b,pad){var x=g.x;x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(pad.l,g.h-pad.b);x.lineTo(g.w-pad.r,g.h-pad.b);x.stroke();x.fillStyle=css('--mute');x.font='12px Helvetica Neue,Arial,sans-serif';x.textAlign='center';for(var i=0;i<=4;i++){var v=a+(b-a)*i/4,px=pad.l+(g.w-pad.l-pad.r)*i/4;x.fillText(Math.abs(v)<100?(+v.toFixed(2)):Math.round(v),px,g.h-pad.b+16)}}
 function bars(g,counts,a,b,color,curve){var pad={l:8,r:8,t:10,b:24},x=g.x,W=g.w-pad.l-pad.r,H=g.h-pad.t-pad.b,mx=Math.max.apply(null,counts);if(curve)mx=Math.max(mx,Math.max.apply(null,curve));mx=mx||1;var bw=W/counts.length;x.fillStyle=color;counts.forEach(function(c,i){var h=c/mx*H;x.fillRect(pad.l+i*bw+1,pad.t+H-h,Math.max(bw-2,1),h)});if(curve){x.strokeStyle=css('--curve');x.lineWidth=2.5;x.beginPath();curve.forEach(function(c,i){var px=pad.l+(i+.5)*bw,py=pad.t+H-c/mx*H;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}axes(g,a,b,pad)}
 function drawPop(){if(!sel.ds)return;var d=sel.ds;P=pop(d);var g=setup(el('cp')),a=P.min,b=P.max,k=d.int?(b-a+1):25,cnt=new Array(k).fill(0);d.data.forEach(function(v){var i=d.int?(v-a):Math.min(k-1,Math.floor((v-a)/(b-a)*k));cnt[i]++});bars(g,cnt,a-(d.int?.5:0),b+(d.int?.5:0),css('--pop'));el('stats').innerHTML=st('Population average μ',P.mu.toFixed(3),d.unit)+st('Population spread σ',P.sd.toFixed(3),'lopsidedness '+P.skew.toFixed(2))}
 function st(t,v,s){return '<div class="stat">'+t+'<b>'+v+'</b>'+s+'</div>'}
-function drawM(){if(!P)return;var g=setup(el('cm')),n=sel.n,se=P.sd/Math.sqrt(n);lo=Math.max(P.min,P.mu-5*se);hi=Math.min(P.max,P.mu+5*se);if(hi-lo<1e-9){lo=P.min;hi=P.max}var bw=(hi-lo)/B,cnt=new Array(B).fill(0);means.forEach(function(v){var i=Math.floor((v-lo)/bw);cnt[Math.max(0,Math.min(B-1,i))]++});var cv=[];for(var i=0;i<B;i++)cv.push(npdf(lo+(i+.5)*bw,P.mu,se)*means.length*bw);bars(g,cnt,lo,hi,css('--bar'),cv);
+function drawM(){if(!P)return;var g=setup(el('cm')),n=sel.n,se=P.sd/Math.sqrt(n);lo=Math.max(P.min,P.mu-5*se);hi=Math.min(P.max,P.mu+5*se);if(hi-lo<1e-9){lo=P.min;hi=P.max}var NB=B;if(sel.ds.int){var jn=Math.floor(lo*n+1e-9),jx=Math.ceil(hi*n-1e-9),kk=Math.max(1,Math.ceil((jx-jn+1)/40));NB=Math.ceil((jx-jn+1)/kk);lo=(jn-.5)/n;hi=lo+NB*kk/n}var bw=(hi-lo)/NB,cnt=new Array(NB).fill(0);means.forEach(function(v){var i=Math.floor((v-lo)/bw);cnt[Math.max(0,Math.min(NB-1,i))]++});var cv=[];for(var i=0;i<NB;i++)cv.push(npdf(lo+(i+.5)*bw,P.mu,se)*means.length*bw);bars(g,cnt,lo,hi,css('--bar'),cv);
 var c=sums.c,mm=sums.s/c,sdm=Math.sqrt(Math.max(sums.q/c-mm*mm,0)),m3=0;if(c>2){means.forEach(function(v){m3+=Math.pow(v-mm,3)});m3=m3/c/Math.pow(sdm,3)}
 el('stats').innerHTML=st('Population average μ',P.mu.toFixed(3),'population spread σ = '+P.sd.toFixed(3))+st('Average of the averages',mm.toFixed(3),'should be near μ')+st('Spread of the averages',sdm.toFixed(3),'rule: σ ÷ √n = '+se.toFixed(3))+st('Lopsidedness of the averages',m3.toFixed(2),'population: '+P.skew.toFixed(2)+', perfect bell: 0.00')}
 function clearM(){means=[];sums={s:0,q:0,c:0};el('verdict').textContent='';el('capm').textContent='The pile of sample averages (the sampling distribution)'}
@@ -263,7 +792,7 @@ var RC=null;
 function plotRun(id,arr,ref){var g=setup(el(id)),x=g.x,mn=Math.min(ref,Math.min.apply(null,arr)),mx=Math.max(ref,Math.max.apply(null,arr));if(mx-mn<1e-9){mx+=1;mn-=1}var pad=6,W=g.w-2*pad,H=g.h-2*pad;function Y(v){return pad+H-(v-mn)/(mx-mn)*H}
 x.strokeStyle=css('--curve');x.setLineDash([5,4]);x.lineWidth=1.5;x.beginPath();x.moveTo(pad,Y(ref));x.lineTo(pad+W,Y(ref));x.stroke();x.setLineDash([]);
 x.strokeStyle=css('--bar');x.lineWidth=2;x.beginPath();arr.forEach(function(v,i){var px=pad+i/(arr.length-1)*W;i?x.lineTo(px,Y(v)):x.moveTo(px,Y(v))});x.stroke();
-x.fillStyle=css('--mute');x.font='12px Archivo,sans-serif';x.textAlign='left';x.fillText(f2(mx),pad+2,pad+10);x.fillText(f2(mn),pad+2,g.h-pad-2)}
+x.fillStyle=css('--mute');x.font='12px Helvetica Neue,Arial,sans-serif';x.textAlign='left';x.fillText(f2(mx),pad+2,pad+10);x.fillText(f2(mn),pad+2,g.h-pad-2)}
 function runCmp(){var N=3000,a=[],b=[],sa=0,sb=0;for(var i=1;i<=N;i++){sa+=Math.floor(Math.random()*6)+1;sb+=Math.tan(Math.PI*(Math.random()-.5));a.push(sa/i);b.push(sb/i)}RC={a:a,b:b};plotRC()}
 function plotRC(){if(!RC)return;plotRun('rc1',RC.a,3.5);plotRun('rc2',RC.b,0)}
 el('rcb').onclick=runCmp;
@@ -277,7 +806,7 @@ function wUpd(){var ok=W.ds&&W.n;el('wgo').disabled=!ok;el('whint').textContent=
 function wDraw(){var d=W.ds,P2=W.P,g=setup(el('wc')),x=g.x,lo2=P2.min-(d.int?.5:0),hi2=P2.max+(d.int?.5:0),k=d.int?(P2.max-P2.min+1):25,cnt=new Array(k).fill(0);d.data.forEach(function(v){cnt[d.int?(v-P2.min):Math.min(k-1,Math.floor((v-P2.min)/(P2.max-P2.min)*k))]++});bars(g,cnt,lo2,hi2,css('--pop'));
 function X(v){return 8+(v-lo2)/(hi2-lo2)*(g.w-16)}
 x.globalAlpha=.14;x.fillStyle=css('--curve');x.fillRect(X(Math.max(lo2,P2.mu-P2.sd)),10,X(Math.min(hi2,P2.mu+P2.sd))-X(Math.max(lo2,P2.mu-P2.sd)),g.h-34);x.globalAlpha=1;
-x.strokeStyle=css('--curve');x.lineWidth=2.5;x.beginPath();x.moveTo(X(P2.mu),10);x.lineTo(X(P2.mu),g.h-24);x.stroke();x.fillStyle=css('--curve');x.font='700 13px Archivo,sans-serif';x.textAlign='left';x.fillText('μ = '+f2(P2.mu),Math.min(X(P2.mu)+6,g.w-80),22);
+x.strokeStyle=css('--curve');x.lineWidth=2.5;x.beginPath();x.moveTo(X(P2.mu),10);x.lineTo(X(P2.mu),g.h-24);x.stroke();x.fillStyle=css('--curve');x.font='700 13px Helvetica Neue,Arial,sans-serif';x.textAlign='left';x.fillText('μ = '+f2(P2.mu),Math.min(X(P2.mu)+6,g.w-80),22);
 if(W.S){W.S.forEach(function(s){x.beginPath();x.arc(X(s.m),g.h-34,6,0,6.2832);x.fillStyle=css('--bar');x.fill();x.strokeStyle=css('--paper');x.lineWidth=2;x.stroke()})}}
 el('wgo').onclick=function(){var d=W.ds,N=d.data.length,n=W.n,P2=W.P,S=[];
 for(var i=0;i<6;i++){var v=[],s=0,q=0;for(var j=0;j<n;j++){var y=d.data[Math.floor(Math.random()*N)];v.push(y);s+=y}var m=s/n;v.forEach(function(y){q+=(y-m)*(y-m)});S.push({v:v,m:m,s:Math.sqrt(q/(n-1))})}
@@ -295,5 +824,15 @@ el('wbody').hidden=false};
 window.addEventListener('resize',function(){drawPop();if(means.length)drawM();if(W.ds)wDraw();plotRC()});
 runCmp();
 </script>
+<script>
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('progress');
+    const h = document.documentElement;
+    const pct = (h.scrollTop || document.body.scrollTop) /
+                (h.scrollHeight - h.clientHeight) * 100;
+    el.style.width = Math.min(100, pct) + '%';
+  });
+</script>
+
 </body>
 </html>
