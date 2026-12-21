@@ -15,6 +15,25 @@
     article { margin-bottom: 20px; }
     article h3 a { color: #35424a; text-decoration: none; }
     article h3 a:hover { text-decoration: underline; }
+    .notes-horizontal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: flex-start;
+      margin-top: 10px;
+    }
+    .notes-horizontal a {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #35424a;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .notes-horizontal a:hover {
+      background: #2c3e50;
+    }
   </style>
 </head>
 <body>
@@ -79,15 +98,11 @@ Published in Journal of Mathematical Biology, Proceedings of the Royal Society A
 
     <section id="notes">
       <h2>Notes</h2>
-      <article>
-        <h5><a href="notes/data-analysis/Skewness_Kurtosis_Outliers_Presentation_corrected.pptx">Outliers</a></h5>
-      </article>
-      <article>
-        <h5><a href="notes/data-analysis/Correlation_Lecture_Presentation.pptx">Correlation</a></h5>
-      </article>
-      <article>
-        <h5><a href="notes/data-analysis/The_Hidden_Poetry_of_Data.pptx">The Hidden Poetry of Data</a></h5>
-      </article>
+      <div class="notes-horizontal">
+        <a href="Skewness_Kurtosis_Outliers_Presentation_corrected.pptx">Outliers</a>
+        <a href="Correlation_Lecture_Presentation.pptx">Correlation</a>
+        <a href="The_Hidden_Poetry_of_Data.pptx">The Hidden Poetry of Data</a>
+      </div>
     </section>
 
     <section id="publications">
