@@ -1,0 +1,726 @@
+
+Conversation with Gemini
+Prepare me a presentation on topics "Average, Median, Mode, Range, IQR, Standard Deviation, Outlier, Skewness, Kurtosis, Visualization of data, Correlation and Regression" . Each slide must fill up wonder and curiosity. You may consider different different areas, non-trivial connections, surprises, unique and fresh ideas. Put the necessity of the concepts/formulas in the front.
+
+Your slide deck on statistical foundations—from the Mean and Median to Skewness, Kurtosis, Data Visualization, Correlation, and Regression—is ready! Feel free to take a look and let me know if you'd like to expand on any specific concept or make any edits.
+
+The Hidden Poetry of Data
+Dec 20, 11:18 AM
+Decipher every bit of this presentation by writing the script
+
+I will write a complete, engaging speaker script that deciphers every single slide, formula, and real-world story in your presentation.
+
+Speaker Script - The Hidden Poetry of Data
+Dec 19, 8:59 PM
+I've put together a complete, slide-by-slide speaker script that breaks down every formula, real-world story, and core necessity across all 12 slides. Let me know if you'd like to adjust the tone, add presenter cues, or dive deeper into any specific slide!
+
+Get me flash cards on questions of these topics that fill up wonder and curiosity. For example, "Do you know how scientists established that lung cancer caused by smoking?" Answer: Correlation
+
+Here is a 25-card active-recall deck connecting your statistics topics—from the Mean and Median to Skewness, Kurtosis, Data Visualization, Correlation, and Regression—to the real-world puzzles and surprises that made them indispensable.
+
+The Wonder & Necessity of Descriptive Statistics
+Dec 23, 3:11 PM
+Run through the deck and test how well you can match each real-world mystery to the statistical tool built to solve it!
+
+Add the descriptive answer to each flash card
+
+I have expanded each of the 25 flashcards in your deck with a deeper, descriptive answer explaining the mathematical mechanism, formula, and real-world necessity behind every concept.
+
+The Wonder & Necessity of Descriptive Statistics
+Dec 23, 3:11 PM
+Every card now pairs the real-world hook with its underlying formula, intuition, and practical necessity—flip through them to review both the story and the mechanics!
+
+Add 10 more flashcards to this deck with worked numerical problems on Mean, Median, IQR, Standard Deviation, Outliers, Skewness, and Linear Regression.
+
+I've added 10 worked numerical calculation challenges covering Mean, Median, IQR, Standard Deviation, Outliers, Skewness, and Linear Regression to your existing deck.
+
+The Wonder & Necessity of Descriptive Statistics
+Dec 23, 3:11 PM
+Your expanded 35-card deck is ready—try working through the final 10 calculation cards on paper before flipping to verify each step!
+
+📝⚡ Want a 4-question practice quiz on these descriptive statistics calculations?
+
+Yes
+How can I personalize and put it in my github page?
+
+To publish your 35-card The Wonder & Necessity of Descriptive Statistics deck on GitHub Pages, wrap your flashcard data inside a standalone index.html file with KaTeX (so your LaTeX formulas render cleanly) and host it from a public GitHub repository.
+
+1. Build a Self-Contained index.html Page
+GitHub Pages serves static HTML, CSS, and JavaScript directly without needing a backend server. Save the template below as index.html—it includes interactive card flipping, keyboard navigation, progress tracking, and custom branding you can personalize:
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wonder & Necessity of Descriptive Statistics</title>
+  <!-- KaTeX for rendering LaTeX equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      /* Personalize your theme colors here */
+      --bg: #0f172a;
+      --card-front: #1e293b;
+      --card-back: #172554;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 2rem 1rem;
+    }
+    header { text-align: center; max-width: 720px; margin-bottom: 1.5rem; }
+    header h1 { margin: 0 0 0.4rem; font-size: 1.6rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card {
+      width: 100%; max-width: 720px; min-height: 300px; padding: 2rem;
+      border-radius: 16px; background: var(--card-front); box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      cursor: pointer; transition: background 0.25s ease; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.flipped { background: var(--card-back); }
+    .badge { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .content { font-size: 1.15rem; line-height: 1.65; margin: 1.25rem 0; }
+    .hint { font-size: 0.9rem; color: var(--muted); font-style: italic; }
+    .controls { display: flex; gap: 0.75rem; margin-top: 1.5rem; align-items: center; }
+    button {
+      padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid var(--accent);
+      background: transparent; color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: var(--accent); color: #0f172a; }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Personalize header details -->
+    <h1>The Wonder &amp; Necessity of Descriptive Statistics</h1>
+    <p>Course Companion &bull; NIIT University &bull; Click card or press Space to flip</p>
+  </header>
+
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="badge" id="side-label">Question &bull; 1 / 35</div>
+    <div class="content" id="card-text"></div>
+    <div class="hint" id="card-hint"></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevCard()">&larr; Previous</button>
+    <button onclick="flipCard()">Flip Card</button>
+    <button onclick="nextCard()">Next &rarr;</button>
+  </div>
+
+  <script>
+    // Paste your 35 { front, back, hint } objects into this array
+    const flashcards = [
+      {
+        front: "How did scientists first establish that smoking causes lung cancer when they couldn't run a randomized experiment on humans?",
+        back: "<strong>Correlation ($r$)</strong> — Epidemiologists Richard Doll and Austin Bradford Hill tracked large cohorts over time, revealing an unmistakable dose-response pattern ($r \\in [-1, 1]$) linking heavier cigarette use directly to lung cancer mortality.",
+        hint: "Measures the strength and direction of a linear relationship between two variables."
+      }
+      // ... add remaining 34 cards here
+    ];
+
+    let index = 0, flipped = false;
+
+    function render() {
+      const item = flashcards[index];
+      const card = document.getElementById("card");
+      card.classList.toggle("flipped", flipped);
+      document.getElementById("side-label").textContent = `${flipped ? "Answer" : "Question"} • ${index + 1} / ${flashcards.length}`;
+      document.getElementById("card-text").innerHTML = flipped ? item.back : item.front;
+      document.getElementById("card-hint").textContent = flipped ? "" : `Hint: ${item.hint}`;
+      if (window.renderMathInElement) {
+        renderMathInElement(card, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }] });
+      }
+    }
+
+    function flipCard() { flipped = !flipped; render(); }
+    function nextCard() { index = (index + 1) % flashcards.length; flipped = false; render(); }
+    function prevCard() { index = (index - 1 + flashcards.length) % flashcards.length; flipped = false; render(); }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") { e.preventDefault(); flipCard(); }
+      if (e.code === "ArrowRight") nextCard();
+      if (e.code === "ArrowLeft") prevCard();
+    });
+
+    window.addEventListener("load", render);
+  </script>
+</body>
+</html>
+2. Personalize the Deck
+Styling & Branding: Edit the CSS variables inside :root (--bg, --card-front, --accent) to match your course palette, and update the <header> subtitle or add a department logo.
+
+Topic Filtering: Add a topic property (e.g., "Central Tendency", "Spread & Outliers", "Regression") to each card object and a <select> dropdown above the card so students can filter by syllabus unit.
+
+Exporting All 35 Cards: Ask for the full 35-card JavaScript array in a single copy-paste block so you do not have to copy cards one by one.
+
+3. Deploy to GitHub Pages
+GitHub Pages branch deployment settings, AI generated
+GitHub Pages branch deployment settings. Source: Library Carpentry - GitHub Pages
+Create a Repository: Log into GitHub, click New repository, name it (for example, descriptive-stats-flashcards), set visibility to Public, and click Create repository.
+
+Upload Your File: Click Add file → Upload files, drag your index.html file into the repository root, and click Commit changes.
+
+Enable GitHub Pages: Open your repository's Settings tab, select Pages in the left sidebar, set Source to Deploy from a branch, choose main and / (root), and click Save.
+
+Verification: Refresh the Pages settings screen after 1–2 minutes; a banner reading "Your site is live at https://<your-username>.github.io/descriptive-stats-flashcards/" confirms deployment.
+
+Want me to output the complete standalone index.html with all 35 flashcards already embedded?
+
+Yes
+Keep the flash cards relevant to rural India students. And keep the English language simple
+
+I have updated the deck so every card uses clear, simple English and examples from rural India—like village crop yields, mandi prices, monsoon rainfall, and milk co-ops—while keeping all 25 conceptual cards and 10 worked numerical problems intact.
+
+The Wonder & Necessity of Descriptive Statistics
+Dec 23, 3:11 PM
+All 35 cards are now written in clear, approachable English with familiar village, farming, mandi, and school examples. Let me know if you want the complete standalone index.html file with these updated cards embedded for your GitHub Page!
+
+yes get me html file to upload in my github page
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+This standalone index.html file contains all 35 flashcards written in simple English with rural India examples (village crop yields, mandi prices, milk co-ops, and school exams), along with KaTeX math rendering, topic filtering (All Topics, Concepts & Stories, Worked Numerical Problems), shuffle mode, and keyboard shortcuts (Space to flip, ←/→ arrows to navigate).
+
+Quick Upload Steps for GitHub Pages
+Create a public repository on GitHub (or open your existing one).
+
+Click Add file → Upload files, upload index.html directly into the root folder, and click Commit changes.
+
+Go to Settings → Pages, select Deploy from a branch (main / / (root)), and click Save. Your live page will be ready in 1–2 minutes.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+The Wonder & Necessity of Descriptive Statistics
+14 / 35
+
+
+Answer
+Survivorship Bias (Censored Distribution Tail) — The dataset of bullet holes only recorded aircraft that survived their missions and landed safely. Wald realized the missing observations—planes struck in the engines or cockpit—represented the lethal tail of the distribution, proving that interpreting any descriptive statistic requires asking which observations were excluded before measurement.
+
+14 of 35
+Track learning
+Analyzing
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wonder &amp; Necessity of Descriptive Statistics</title>
+  <!-- KaTeX for clean math formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card-front: #1e293b;
+      --card-back: #172554;
+      --accent: #38bdf8;
+      --accent-warm: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+    }
+    header {
+      text-align: center;
+      max-width: 760px;
+      margin-bottom: 1.25rem;
+    }
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.65rem;
+      color: var(--accent);
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      align-items: center;
+      max-width: 760px;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    select, button {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    button:hover, select:hover {
+      border-color: var(--accent);
+    }
+    button.primary:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .progress-wrap {
+      width: 100%;
+      max-width: 760px;
+      height: 6px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .card {
+      width: 100%;
+      max-width: 760px;
+      min-height: 320px;
+      padding: 1.75rem 2rem;
+      border-radius: 16px;
+      background: var(--card-front);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.flipped {
+      background: var(--card-back);
+      border-color: var(--accent);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .cat-tag {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-warm);
+      font-weight: 600;
+    }
+    .content {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin: 1.35rem 0;
+    }
+    .hint-box {
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 0.85rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    footer {
+      margin-top: 2.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Wonder &amp; Necessity of Descriptive Statistics</h1>
+    <p>35 Interactive Flashcards &bull; Rural India Examples &bull; Click card or press <strong>Space</strong> to flip</p>
+  </header>
+
+  <div class="toolbar">
+    <select id="topic-filter" onchange="applyFilter()" aria-label="Filter by topic">
+      <option value="ALL">All Topics (35 Cards)</option>
+      <option value="CONCEPTS">Concepts &amp; Stories (25 Cards)</option>
+      <option value="WORKED">Worked Numerical Problems (10 Cards)</option>
+    </select>
+    <button onclick="shuffleDeck()">Shuffle Deck</button>
+    <button onclick="resetOrder()">Reset Order</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="card-top">
+      <span class="badge" id="side-label">Question &bull; 1 / 35</span>
+      <span class="cat-tag" id="cat-label">Relationships</span>
+    </div>
+    <div class="content" id="card-text"></div>
+    <div class="hint-box" id="card-hint"></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevCard()">&larr; Previous</button>
+    <button class="primary" onclick="flipCard()">Flip Card</button>
+    <button onclick="nextCard()">Next &rarr;</button>
+  </div>
+
+  <footer>
+    Use Left/Right arrow keys to move between cards &bull; Spacebar to flip
+  </footer>
+
+  <script>
+    const ALL_CARDS = [
+  {
+    "category": "Relationships",
+    "front": "How did doctors prove that smoking causes lung cancer without forcing people to smoke in a test?",
+    "back": "<strong>Correlation ($r$)</strong> — Doctors watched thousands of people over many years. Correlation ($r \\in [-1, 1]$) showed a clear pattern: people who smoked more bidis or cigarettes each day had much higher rates of lung cancer.",
+    "hint": "Measures how strongly two things move together."
+  },
+  {
+    "category": "Center",
+    "front": "If a school stitches uniforms using only the 'average' height, chest size, and sleeve length of 1,000 students, why will almost no student get a good fit?",
+    "back": "<strong>The Arithmetic Mean (Average)</strong> ($\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$) — A tall student may have thin arms, while a shorter student may have broad shoulders. Combining separate averages creates a 'phantom' body shape that almost no real person has.",
+    "hint": "Adding all numbers and dividing by the total count."
+  },
+  {
+    "category": "Center",
+    "front": "In a village of 50 farming families, most earn ₹10,000 a month. One big factory owner moves in and earns ₹50 lakh a month. The average income jumps, even though villagers are no richer. Which measure stays fair?",
+    "back": "<strong>The Median</strong> — When all incomes are arranged from smallest to largest, the median is the exact middle value (50th percentile). One super-rich person barely moves the middle position, so it shows the true income of a typical village family.",
+    "hint": "The middle number after sorting all values in order."
+  },
+  {
+    "category": "Center",
+    "front": "During a village fever outbreak, a health worker marks every sick house on a village map and sees most cases are right next to one handpump. Which statistical idea helped find that pump?",
+    "back": "<strong>The Mode</strong> — The mode is the value or place that appears most often in the data. Unlike the mean or median, the mode works for names and places (like handpump locations or crop types), pointing straight to the biggest problem spot.",
+    "hint": "The item or value that occurs most frequently."
+  },
+  {
+    "category": "Spread",
+    "front": "Before crossing a village river whose average depth is 3 feet, which simple number warns you that a 10-foot deep pit could be dangerous?",
+    "back": "<strong>The Range</strong> ($\\text{Range} = x_{\\max} - x_{\\min}$) — The range is the gap between the highest and lowest values. Even if the average depth looks safe, a wide range warns you about extreme highs or lows.",
+    "hint": "Largest value minus smallest value."
+  },
+  {
+    "category": "Spread",
+    "front": "Why do child health cards at an Anganwadi center focus on the middle 50% of children's weights instead of the lightest and heaviest child in the whole district?",
+    "back": "<strong>The Interquartile Range</strong> ($\\text{IQR} = Q_3 - Q_1$) — The IQR measures the spread of the middle 50% of sorted data, ignoring the bottom 25% and top 25%. This stops rare illnesses or measurement errors from distorting normal growth standards.",
+    "hint": "The gap between the 75th percentile ($Q_3$) and 25th percentile ($Q_1$)."
+  },
+  {
+    "category": "Spread",
+    "front": "Two farmers both harvest an average of 20 quintals of wheat per acre over five years. Farmer A gets 19–21 quintals every year, while Farmer B swings between 5 and 35 quintals. Which number measures Farmer A's steady harvest?",
+    "back": "<strong>Standard Deviation</strong> ($s = \\sqrt{\\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})^2}$) — Standard deviation measures how far data points typically stray from the average. A small standard deviation means steady, reliable results from year to year.",
+    "hint": "Measures how tightly numbers cluster around the mean."
+  },
+  {
+    "category": "Spread & Outliers",
+    "front": "A village dairy co-op records 10 to 12 liters of milk per cow each day, but one entry says 95 liters. What is this unusual number called, and how should the clerk handle it?",
+    "back": "<strong>Outlier</strong> — Flagged using Tukey's fences ($x < Q_1 - 1.5 \\cdot \\text{IQR}$ or $x > Q_3 + 1.5 \\cdot \\text{IQR}$), an outlier sits far away from the rest of the data. Always check it first: it could be a typing mistake (9.5 typed as 95) or a real special event.",
+    "hint": "A value that sits unusually far from the rest of the group."
+  },
+  {
+    "category": "Shape",
+    "front": "In a rural block, most families own 1 to 3 acres of land, while a few landlords own 40 to 80 acres. Why does a graph of land sizes stretch out in a long tail to the right?",
+    "back": "<strong>Positive (Right) Skewness</strong> — Nobody can own less than 0 acres, so values bunch up on the left while a few large farms stretch the tail to the right. In right-skewed data, the mean is pulled higher than the median ($\\text{Mean} > \\text{Median}$).",
+    "hint": "Occurs when a few very large values pull the mean above the median."
+  },
+  {
+    "category": "Shape",
+    "front": "Monsoon rainfall in a dry district is usually normal, but once every ten years a massive cloudburst floods everything. Which measure warns dam engineers about rare, extreme shocks?",
+    "back": "<strong>Kurtosis</strong> — Kurtosis measures how heavy the extreme tails of a dataset are. High kurtosis warns planners and engineers that rare, extreme disasters happen more often than a simple bell curve predicts.",
+    "hint": "Measures 'tail heaviness' and the risk of rare extreme events."
+  },
+  {
+    "category": "Visualization",
+    "front": "Four different village crop datasets have the exact same average yield, spread, and correlation, yet one is a straight line, one is curved, and one has a single wild point. What essential step reveals this difference?",
+    "back": "<strong>Data Visualization (Plotting a Graph)</strong> — Summary numbers hide the shape of data. Drawing a simple scatter plot or bar chart before doing calculations helps you spot curves, clusters, and errors immediately.",
+    "hint": "Always draw a picture of your data before trusting summary numbers."
+  },
+  {
+    "category": "Relationships",
+    "front": "How can an agriculture officer predict how much extra wheat a farm will produce if a farmer adds 10 kg more urea fertilizer per bigha?",
+    "back": "<strong>Linear Regression</strong> ($\\hat{y} = b_0 + b_1 x$) — Linear regression draws the best-fitting straight line through data points. The slope ($b_1$) tells us how much the output ($y$) changes for each 1-unit increase in input ($x$).",
+    "hint": "Fits a straight line $\\hat{y} = b_0 + b_1 x$ to predict one value from another."
+  },
+  {
+    "category": "Center",
+    "front": "If you subtract the Mean from every student's exam score in a class and add all those differences together, what total do you always get?",
+    "back": "<strong>Zero ($0$)</strong> — Because the mean is the exact balance point of the data, positive differences above the mean and negative differences below the mean always cancel out completely: $\\sum (x_i - \\bar{x}) = 0$.",
+    "hint": "The mean balances values above it with values below it."
+  },
+  {
+    "category": "Center",
+    "front": "When a teacher gives 5 bonus marks to every student in a village school test, how do the Mean and the Standard Deviation change?",
+    "back": "<strong>Mean increases by 5; Standard Deviation stays the same</strong> — Adding a constant shifts every score up together, so the center moves by $+5$, while the spacing between students does not change at all.",
+    "hint": "Shifting every number equally moves the center but leaves spread unchanged."
+  },
+  {
+    "category": "Spread",
+    "front": "Why do we square the differences $(x_i - \\bar{x})^2$ when calculating Variance and Standard Deviation?",
+    "back": "<strong>To prevent positive and negative differences from canceling to zero</strong> — Squaring makes every distance positive and gives extra weight to large gaps from the mean. Taking the square root at the end brings the unit back to normal (like kg or rupees).",
+    "hint": "Without squaring, $\\sum (x_i - \\bar{x})$ would always equal zero."
+  },
+  {
+    "category": "Spread",
+    "front": "In a sample of $n$ farms, why does the sample standard deviation formula divide by $n - 1$ instead of $n$?",
+    "back": "<strong>Bessel's Correction</strong> — Because we use the sample mean $\\bar{x}$ instead of the true unknown district average $\\mu$, sample points sit slightly closer to $\\bar{x}$. Dividing by $n - 1$ corrects this underestimate.",
+    "hint": "Corrects the slight downward bias when estimating spread from a small sample."
+  },
+  {
+    "category": "Spread & Outliers",
+    "front": "What five numbers make up a Five-Number Summary (used to draw a Box Plot) of village harvest data?",
+    "back": "<strong>Minimum, $Q_1$ (25th percentile), Median ($Q_2$), $Q_3$ (75th percentile), and Maximum</strong> — Together, these five numbers show the center, middle spread, and full reach of any dataset without needing a bell curve.",
+    "hint": "The lowest value, three quartiles, and highest value."
+  },
+  {
+    "category": "Shape",
+    "front": "On an easy village school quiz where almost all students score between 18 and 20 out of 20, and only two absent/unprepared students score 3 and 5, which way is the data skewed?",
+    "back": "<strong>Negative (Left) Skewness</strong> — Most scores pile up on the high right side, while a few very low scores pull the tail to the left. Here, the mean is pulled below the median ($\\text{Mean} < \\text{Median}$).",
+    "hint": "A few unusually low values pull the mean to the left of the median."
+  },
+  {
+    "category": "Relationships",
+    "front": "A village ice-cream seller notices that months with higher ice-cream sales also have more snakebite cases. Does eating ice cream cause snakebites?",
+    "back": "<strong>No — Correlation is not causation (Confounding Variable)</strong> — Hot summer weather is the hidden third factor: heat makes people buy more ice cream and also brings snakes out into the open.",
+    "hint": "Look for a hidden third factor (summer heat) driving both trends."
+  },
+  {
+    "category": "Relationships",
+    "front": "If a regression model predicting crop yield from rainfall has $R^2 = 0.81$, what does $0.81$ mean in plain words?",
+    "back": "<strong>$81\\%$ of the variation in crop yield is explained by rainfall</strong> — The remaining $19\\%$ comes from other factors like soil quality, seed variety, fertilizers, and pests.",
+    "hint": "Multiply $R^2$ by 100 to get the percentage of variation explained."
+  },
+  {
+    "category": "Spread",
+    "front": "Which is better for comparing price stability between tomatoes (₹20/kg) and gold (₹70,000/10g): Standard Deviation or Coefficient of Variation ($CV = \\frac{s}{\\bar{x}} \\times 100\\%$)?",
+    "back": "<strong>Coefficient of Variation ($CV$)</strong> — Because tomatoes and gold have completely different price scales, dividing standard deviation by the mean turns spread into a fair percentage.",
+    "hint": "Divides spread by the average so you can compare small and large items fairly."
+  },
+  {
+    "category": "Center",
+    "front": "A self-help group (SHG) has 9 members saving ₹500/month and 1 member saving ₹5,000/month. Which single number best represents what a typical member saves?",
+    "back": "<strong>The Median (₹500)</strong> — The mean is ₹950, which is higher than what 9 out of 10 members actually save. The median (₹500) accurately describes almost everyone in the group.",
+    "hint": "9 out of 10 members save this exact amount."
+  },
+  {
+    "category": "Relationships",
+    "front": "What does a correlation coefficient of $r = -0.90$ between distance to a town mandi and net profit per quintal tell a farmer?",
+    "back": "<strong>A strong negative linear relationship</strong> — As distance to the mandi increases, transport costs rise and net profit drops steadily in a close straight-line pattern.",
+    "hint": "Negative sign means one goes up while the other goes down; near $-1$ means very strong."
+  },
+  {
+    "category": "Relationships",
+    "front": "In linear regression $\\hat{y} = b_0 + b_1 x$, what is a 'residual' ($e_i = y_i - \\hat{y}_i$)?",
+    "back": "<strong>Prediction error (Actual value minus Predicted value)</strong> — If a model predicts 22 quintals of paddy for a farm ($\\hat{y}=22$) and the farmer actually harvests 25 quintals ($y=25$), the residual is $+3$ quintals.",
+    "hint": "Actual observed value minus the value predicted by the line."
+  },
+  {
+    "category": "Relationships",
+    "front": "If a regression model is built using fertilizer doses from $10\\text{ kg}$ to $50\\text{ kg}$, why is it risky to use that same equation to predict yield at $200\\text{ kg}$?",
+    "back": "<strong>Extrapolation Risk</strong> — Patterns that look like a straight line inside the tested range often bend or break outside it (too much fertilizer will actually burn and kill the crop).",
+    "hint": "Predicting far outside the range of your collected data."
+  },
+  {
+    "category": "Worked Problem • Mean",
+    "front": "<strong>Worked Problem (Mean):</strong><br>A dairy farmer sells milk for 5 days: $12, 15, 11, 14,$ and $18$ liters. Find the mean (average) daily milk sold.",
+    "back": "<strong>Step 1:</strong> Add all 5 values:<br>$$12 + 15 + 11 + 14 + 18 = 70$$<br><strong>Step 2:</strong> Divide by the number of days ($n = 5$):<br>$$\\bar{x} = \\frac{70}{5} = 14\\text{ liters}$$",
+    "hint": "Add all 5 daily amounts and divide by 5."
+  },
+  {
+    "category": "Worked Problem • Median",
+    "front": "<strong>Worked Problem (Median):</strong><br>Daily wages (in ₹) of 6 village masons are: $550, 400, 600, 450, 500,$ and $900$. Find the median daily wage.",
+    "back": "<strong>Step 1:</strong> Sort from smallest to largest:<br>$$400, 450, 500, 550, 600, 900$$<br><strong>Step 2:</strong> Average the two middle numbers (3rd and 4th):<br>$$\\text{Median} = \\frac{500 + 550}{2} = ₹525$$",
+    "hint": "First put the 6 wages in order, then average the 3rd and 4th numbers."
+  },
+  {
+    "category": "Worked Problem • IQR",
+    "front": "<strong>Worked Problem (IQR):</strong><br>Sorted onion prices (₹/kg) across 8 village markets are: $16, 18, 20, 22, 24, 26, 30, 34$. Find the Interquartile Range (IQR).",
+    "back": "<strong>Lower half:</strong> $16, 18, 20, 22 \\Rightarrow Q_1 = \\frac{18 + 20}{2} = 19$<br><strong>Upper half:</strong> $24, 26, 30, 34 \\Rightarrow Q_3 = \\frac{26 + 30}{2} = 28$<br><strong>IQR:</strong> $$\\text{IQR} = Q_3 - Q_1 = 28 - 19 = ₹9/\\text{kg}$$",
+    "hint": "Split the 8 sorted prices into two halves of 4, find each half's median, then subtract $Q_3 - Q_1$."
+  },
+  {
+    "category": "Worked Problem • Standard Deviation",
+    "front": "<strong>Worked Problem (Standard Deviation):</strong><br>A solar pump runs for $4, 6, 8, 6,$ and $6$ hours over 5 days. Find the sample standard deviation ($s$).",
+    "back": "<strong>Step 1:</strong> Mean $\\bar{x} = \\frac{4+6+8+6+6}{5} = 6\\text{ hrs}$<br><strong>Step 2:</strong> Squared differences from $6$:<br>$$(-2)^2 + 0^2 + 2^2 + 0^2 + 0^2 = 4 + 0 + 4 + 0 + 0 = 8$$<br><strong>Step 3:</strong> Divide by $n - 1 = 4$ and take square root:<br>$$s = \\sqrt{\\frac{8}{4}} = \\sqrt{2} \\approx 1.41\\text{ hours}$$",
+    "hint": "Find the mean ($6$), sum the squared gaps from $6$, divide by $n - 1 = 4$, and take the square root."
+  },
+  {
+    "category": "Worked Problem • Outliers",
+    "front": "<strong>Worked Problem (Outlier Check):</strong><br>For village household electricity bills, $Q_1 = ₹300$ and $Q_3 = ₹500$. Using Tukey's $1.5 \\times \\text{IQR}$ rule, is a bill of ₹850 an outlier?",
+    "back": "<strong>Step 1:</strong> $\\text{IQR} = 500 - 300 = ₹200$<br><strong>Step 2:</strong> Upper fence $= Q_3 + 1.5 \\times \\text{IQR} = 500 + 1.5(200) = ₹800$<br><strong>Conclusion:</strong> Yes, because $₹850 > ₹800$, it is an outlier.",
+    "hint": "Calculate $Q_3 + 1.5 \\times (Q_3 - Q_1)$ and compare with ₹850."
+  },
+  {
+    "category": "Worked Problem • Skewness",
+    "front": "<strong>Worked Problem (Skewness):</strong><br>In a panchayat survey of monthly farm income, the Mean is ₹18,000, the Median is ₹12,000, and the Standard Deviation is ₹6,000. Find Pearson's skewness and name its direction.",
+    "back": "<strong>Formula:</strong> $$\\text{Skewness} = \\frac{3(\\text{Mean} - \\text{Median})}{s}$$<br><strong>Calculation:</strong> $$\\frac{3(18000 - 12000)}{6000} = \\frac{18000}{6000} = +3.0$$<br>Since it is positive ($+3.0$), the data is <strong>right-skewed</strong>.",
+    "hint": "Use $\\frac{3(\\text{Mean} - \\text{Median})}{s}$."
+  },
+  {
+    "category": "Worked Problem • Linear Regression",
+    "front": "<strong>Worked Problem (Linear Regression Prediction):</strong><br>A wheat yield model is $\\hat{y} = 10 + 0.4x$, where $x$ is fertilizer (kg/acre) and $\\hat{y}$ is yield (quintals/acre). Predict the yield for $x = 25\\text{ kg}$.",
+    "back": "Substitute $x = 25$ into the equation:<br>$$\\hat{y} = 10 + 0.4(25) = 10 + 10 = 20\\text{ quintals/acre}$$",
+    "hint": "Plug $x = 25$ directly into $\\hat{y} = 10 + 0.4x$."
+  },
+  {
+    "category": "Worked Problem • Linear Regression Slope",
+    "front": "<strong>Worked Problem (Finding Slope & Intercept):</strong><br>Data for irrigated hours ($x$) and sugarcane yield in tons ($y$) has $\\bar{x} = 10$, $\\bar{y} = 40$, $\\sum (x_i - \\bar{x})(y_i - \\bar{y}) = 60$, and $\\sum (x_i - \\bar{x})^2 = 20$. Find $b_1$ and $b_0$.",
+    "back": "<strong>Slope:</strong> $$b_1 = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2} = \\frac{60}{20} = 3$$<br><strong>Intercept:</strong> $$b_0 = \\bar{y} - b_1\\bar{x} = 40 - 3(10) = 10$$<br><strong>Line:</strong> $\\hat{y} = 10 + 3x$",
+    "hint": "First divide $60$ by $20$ to get $b_1$, then use $b_0 = \\bar{y} - b_1\\bar{x}$."
+  },
+  {
+    "category": "Worked Problem • Regression Residual",
+    "front": "<strong>Worked Problem (Residual):</strong><br>Using $\\hat{y} = 10 + 3x$, a farmer irrigates for $x = 12$ hours and actually harvests $y = 43$ tons. Calculate the residual ($e$).",
+    "back": "<strong>Step 1:</strong> Predicted yield: $\\hat{y} = 10 + 3(12) = 46\\text{ tons}$<br><strong>Step 2:</strong> Residual: $$e = y - \\hat{y} = 43 - 46 = -3\\text{ tons}$$",
+    "hint": "Find predicted $\\hat{y}$ at $x=12$, then compute Actual ($y$) minus Predicted ($\\hat{y}$)."
+  },
+  {
+    "category": "Worked Problem • Combined Mean",
+    "front": "<strong>Worked Problem (Combined Mean):</strong><br>Section A has 20 students with an average math mark of $70$. Section B has 30 students with an average mark of $80$. Find the combined average of all 50 students.",
+    "back": "<strong>Step 1:</strong> Total marks $= (20 \\times 70) + (30 \\times 80) = 1400 + 2400 = 3800$<br><strong>Step 2:</strong> Divide by total students ($20 + 30 = 50$):<br>$$\\bar{x}_{\\text{combined}} = \\frac{3800}{50} = 76\\text{ marks}$$",
+    "hint": "Weight each average by its class size: $\\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$."
+  }
+];
+
+    let activeCards = [...ALL_CARDS];
+    let index = 0;
+    let flipped = false;
+
+    function render() {
+      const item = activeCards[index];
+      const card = document.getElementById("card");
+      card.classList.toggle("flipped", flipped);
+
+      document.getElementById("side-label").textContent =
+        `${flipped ? "Answer" : "Question"} • ${index + 1} / ${activeCards.length}`;
+      document.getElementById("cat-label").textContent = item.category;
+      document.getElementById("card-text").innerHTML = flipped ? item.back : item.front;
+      document.getElementById("card-hint").innerHTML = flipped
+        ? "<em>Click card or press Space to see the question again.</em>"
+        : `<strong>Hint:</strong> ${item.hint}`;
+
+      const pct = ((index + 1) / activeCards.length) * 100;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      if (window.renderMathInElement) {
+        renderMathInElement(card, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function flipCard() {
+      flipped = !flipped;
+      render();
+    }
+
+    function nextCard() {
+      index = (index + 1) % activeCards.length;
+      flipped = false;
+      render();
+    }
+
+    function prevCard() {
+      index = (index - 1 + activeCards.length) % activeCards.length;
+      flipped = false;
+      render();
+    }
+
+    function applyFilter() {
+      const val = document.getElementById("topic-filter").value;
+      if (val === "WORKED") {
+        activeCards = ALL_CARDS.filter(c => c.category.startsWith("Worked Problem"));
+      } else if (val === "CONCEPTS") {
+        activeCards = ALL_CARDS.filter(c => !c.category.startsWith("Worked Problem"));
+      } else {
+        activeCards = [...ALL_CARDS];
+      }
+      index = 0;
+      flipped = false;
+      render();
+    }
+
+    function shuffleDeck() {
+      for (let i = activeCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeCards[i], activeCards[j]] = [activeCards[j], activeCards[i]];
+      }
+      index = 0;
+      flipped = false;
+      render();
+    }
+
+    function resetOrder() {
+      applyFilter();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === "ArrowRight") {
+        nextCard();
+      } else if (e.code === "ArrowLeft") {
+        prevCard();
+      }
+    });
+
+    window.addEventListener("load", render);
+  </script>
+</body>
+</html>
+index.html
+Displaying index.html.
