@@ -203,8 +203,8 @@
     const ALL_CARDS = [
   {
     "category": "Relationships",
-    "front": "How did doctors prove that smoking causes lung cancer without forcing people to smoke in a test?",
-    "back": "<strong>Correlation ($r$)</strong> — Doctors watched thousands of people over many years. Correlation ($r \\in [-1, 1]$) showed a clear pattern: people who smoked more bidis or cigarettes each day had much higher rates of lung cancer.",
+    "front": "How did doctors uncover a strong link between smoking and lung cancer without forcing people to smoke in a test?",
+    "back": "<strong>Correlation ($r$)</strong> — Doctors watched thousands of people over many years. Correlation ($r \\in [-1, 1]$) revealed a clear pattern: people who smoked more bidis or cigarettes each day had much higher rates of lung cancer (though proving causation also requires ruling out other factors).",
     "hint": "Measures how strongly two things move together."
   },
   {
@@ -360,13 +360,13 @@
   {
     "category": "Worked Problem • Median",
     "front": "<strong>Worked Problem (Median):</strong><br>Daily wages (in ₹) of 6 village masons are: $550, 400, 600, 450, 500,$ and $900$. Find the median daily wage.",
-    "back": "<strong>Step 1:</strong> Sort from smallest to largest:<br>$$400, 450, 500, 550, 600, 900$$<br><strong>Step 2:</strong> Average the two middle numbers (3rd and 4th):<br>$$\\text{Median} = \\frac{500 + 550}{2} = ₹525$$",
+    "back": "<strong>Step 1:</strong> Sort from smallest to largest:<br>$$400, 450, 500, 550, 600, 900$$<br><strong>Step 2:</strong> Average the two middle numbers (3rd and 4th):<br>$$\\text{Median} = \\frac{500 + 550}{2} = \\text{₹}525$$",
     "hint": "First put the 6 wages in order, then average the 3rd and 4th numbers."
   },
   {
     "category": "Worked Problem • IQR",
     "front": "<strong>Worked Problem (IQR):</strong><br>Sorted onion prices (₹/kg) across 8 village markets are: $16, 18, 20, 22, 24, 26, 30, 34$. Find the Interquartile Range (IQR).",
-    "back": "<strong>Lower half:</strong> $16, 18, 20, 22 \\Rightarrow Q_1 = \\frac{18 + 20}{2} = 19$<br><strong>Upper half:</strong> $24, 26, 30, 34 \\Rightarrow Q_3 = \\frac{26 + 30}{2} = 28$<br><strong>IQR:</strong> $$\\text{IQR} = Q_3 - Q_1 = 28 - 19 = ₹9/\\text{kg}$$",
+    "back": "<strong>Lower half:</strong> $16, 18, 20, 22 \\Rightarrow Q_1 = \\frac{18 + 20}{2} = 19$<br><strong>Upper half:</strong> $24, 26, 30, 34 \\Rightarrow Q_3 = \\frac{26 + 30}{2} = 28$<br><strong>IQR:</strong> $$\\text{IQR} = Q_3 - Q_1 = 28 - 19 = \\text{₹}9/\\text{kg}$$",
     "hint": "Split the 8 sorted prices into two halves of 4, find each half's median, then subtract $Q_3 - Q_1$."
   },
   {
@@ -377,14 +377,14 @@
   },
   {
     "category": "Worked Problem • Outliers",
-    "front": "<strong>Worked Problem (Outlier Check):</strong><br>For village household electricity bills, $Q_1 = ₹300$ and $Q_3 = ₹500$. Using Tukey's $1.5 \\times \\text{IQR}$ rule, is a bill of ₹850 an outlier?",
-    "back": "<strong>Step 1:</strong> $\\text{IQR} = 500 - 300 = ₹200$<br><strong>Step 2:</strong> Upper fence $= Q_3 + 1.5 \\times \\text{IQR} = 500 + 1.5(200) = ₹800$<br><strong>Conclusion:</strong> Yes, because $₹850 > ₹800$, it is an outlier.",
+    "front": "<strong>Worked Problem (Outlier Check):</strong><br>For village household electricity bills, $Q_1 = \\text{₹}300$ and $Q_3 = \\text{₹}500$. Using Tukey's $1.5 \\times \\text{IQR}$ rule, is a bill of ₹850 an outlier?",
+    "back": "<strong>Step 1:</strong> $\\text{IQR} = 500 - 300 = \\text{₹}200$<br><strong>Step 2:</strong> Upper fence $= Q_3 + 1.5 \\times \\text{IQR} = 500 + 1.5(200) = \\text{₹}800$<br><strong>Conclusion:</strong> Yes, because $\\text{₹}850 > \\text{₹}800$, it is an outlier.",
     "hint": "Calculate $Q_3 + 1.5 \\times (Q_3 - Q_1)$ and compare with ₹850."
   },
   {
     "category": "Worked Problem • Skewness",
-    "front": "<strong>Worked Problem (Skewness):</strong><br>In a panchayat survey of monthly farm income, the Mean is ₹18,000, the Median is ₹12,000, and the Standard Deviation is ₹6,000. Find Pearson's skewness and name its direction.",
-    "back": "<strong>Formula:</strong> $$\\text{Skewness} = \\frac{3(\\text{Mean} - \\text{Median})}{s}$$<br><strong>Calculation:</strong> $$\\frac{3(18000 - 12000)}{6000} = \\frac{18000}{6000} = +3.0$$<br>Since it is positive ($+3.0$), the data is <strong>right-skewed</strong>.",
+    "front": "<strong>Worked Problem (Skewness):</strong><br>In a panchayat survey of monthly farm income, the Mean is ₹18,000, the Median is ₹12,000, and the Standard Deviation is ₹9,000. Find Pearson's skewness and name its direction.",
+    "back": "<strong>Formula:</strong> $$\\text{Skewness} = \\frac{3(\\text{Mean} - \\text{Median})}{s}$$<br><strong>Calculation:</strong> $$\\frac{3(18000 - 12000)}{9000} = \\frac{18000}{9000} = +2.0$$<br>Since it is positive ($+2.0$), the data is <strong>right-skewed</strong>.",
     "hint": "Use $\\frac{3(\\text{Mean} - \\text{Median})}{s}$."
   },
   {
@@ -505,4 +505,3 @@
   </script>
 </body>
 </html>
-
